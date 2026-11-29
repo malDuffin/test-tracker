@@ -26,11 +26,11 @@ export function Guide({ filledName, fromRdp, onJump }: { filledName: string | nu
       <div className="mt-3 flex flex-wrap gap-2">
         {filledName && (
           <button type="button" className="min-h-11 rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground" onClick={() => { onJump("map"); }}>
-            {t("Show me the test map")}
+            {t("Go to the test map")}
           </button>
         )}
         <button type="button" className="min-h-11 rounded-md border-2 border-border bg-white px-4 py-2 font-semibold" onClick={() => setOpen(false)}>
-          {t("Got it")}
+          {t("Close this guide")}
         </button>
       </div>
     </section>

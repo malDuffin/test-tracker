@@ -33,6 +33,10 @@ KEEP = ["Test Tracker", "Rare Disease Planet", "Rare Disease Body", "Variant Vis
         "Probably Genetic", "Blueprint Genetics", "CENTOGENE", "CeGaT", "23andMe", "AncestryDNA", "UDNF", "GTR", "NIH",
         "NHS", "HSE", "AWMGS", "MLPA", "FSHD1", "FSHD2", "FSHD", "D4Z4", "4qA", "4q35", "SMCHD1", "DNMT3B", "LRIF1", "DUX4", "SMN1", "SMN2", "DMD", "CMA", "CNV", "mtDNA", "RNA", "GP",
         "team@rarediseaseplanet.com", "ncbi.nlm.nih.gov/gtr", "udnf.org", "Medicaid"]
+# Kept in English in every language, like lab and test names: names of kinds of test, where a
+# wrong word changes the meaning (NLLB turned "Exome" and "Gene panel" into wrong words, Nov 2026).
+EN_ONLY = {"Single gene test", "Gene panel", "Exome", "Genome", "Chromosomal microarray",
+           "Deletion and duplication test (for example MLPA)"}
 PH = re.compile(r"\{\{\w+\}\}")
 
 def protect(s):
@@ -70,10 +74,17 @@ def foreign_letters(out, lang):
     allowed = r"A-Za-z\u00C0-\u024F\u1E00-\u1EFF" + SCRIPT.get(lang, "")
     return re.findall(rf"[^\W\d_{allowed}]", out)
 
+def stray_latin(src, out):
+    words = {w.lower() for w in re.findall(r"[A-Za-z]{3,}", src)}
+    return any(w.lower() not in words for w in re.findall(r"[A-Za-z]{3,}", out))
+
 def looks_bad(src, out, lang):
     if not out or "\u2047" in out or "??" in out:
         return True
     if foreign_letters(out, lang):
+        return True
+    # Non-Latin scripts: a Latin word the source does not have is model noise (seen in zh, gd).
+    if lang in SCRIPT and stray_latin(src, out):
         return True
     ratio = len(out) / max(1, len(src))
     lo, hi = (0.2, 2.5) if lang in CJK else (0.45, 3.0)
@@ -89,7 +100,8 @@ def main():
         path = os.path.join(I18N, f"{lang}.json")
         old = json.load(open(path)) if os.path.exists(path) else {}
         old = {k: v for k, v in old.items() if not foreign_letters(PH.sub("", v), lang)}
-        todo = [k for k in en if k not in old]
+        old = {k: v for k, v in old.items() if k not in EN_ONLY}
+        todo = [k for k in en if k not in old and k not in EN_ONLY]
         # Translate sentence by sentence (the model tends to drop later sentences), then rejoin.
         pieces = []  # (key index, sentence index, protected text, tokens)
         for ki, k in enumerate(todo):

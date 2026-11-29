@@ -3,21 +3,10 @@ import { msg, t } from "@/i18n";
 import { loadGtrGene, type GtrGene } from "@/lib/gtr";
 import { broadRows, gtrRows, labsForAllGenes, overlaps, type TestKindId, type TestMapRow } from "@/lib/testMap";
 import type { Ability, VariantKind } from "@/lib/types";
+import { KIND_LABEL } from "@/lib/rules";
 import { OFFERS } from "@/data/labs";
 import { Section } from "./ui";
 
-/** Short names for the kinds of change, for small screens. */
-export const KIND_SHORT: Record<VariantKind, string> = {
-  snv: msg("Single-letter change"),
-  indel: msg("Small missing or extra piece"),
-  exon_cnv: msg("Missing or extra exons"),
-  large_cnv: msg("Big missing or extra piece"),
-  repeat: msg("Repeat that is too long"),
-  mtdna: msg("Mitochondrial DNA change"),
-  methylation: msg("Methylation change"),
-  d4z4: msg("Short D4Z4 region"),
-  unknown: msg("Unknown change"),
-};
 
 const ROW_LABEL: Record<TestKindId, string> = {
   single: msg("Single gene test"),
@@ -29,9 +18,10 @@ const ROW_LABEL: Record<TestKindId, string> = {
 };
 
 const CELL: Record<Ability, { icon: string; word: string; cls: string }> = {
-  yes: { icon: "✓", word: msg("Looks for it"), cls: "bg-yes text-white" },
+  // Same words as the verdict badges (already translated), so short chips do not get new machine translations.
+  yes: { icon: "✓", word: msg("Yes"), cls: "bg-yes text-white" },
   partial: { icon: "◐", word: msg("Partly"), cls: "bg-partly text-black" },
-  unknown: { icon: "?", word: msg("Not clear"), cls: "bg-white text-foreground border border-border" },
+  unknown: { icon: "?", word: msg("Unknown"), cls: "bg-white text-foreground border border-border" },
   no: { icon: "✕", word: msg("No"), cls: "bg-no text-white" },
 };
 
@@ -96,7 +86,7 @@ export function TestMap({ genes, activeGene, onPickGene, gtr, needed, withCma, f
 
       <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
         <h3 className="font-semibold">{activeGene ? t("Which tests look for changes in {{gene}}?", { gene: activeGene }) : t("Which tests look for these changes?")}</h3>
-        <p className="mt-1 text-sm">{t("Kinds of change that matter here:")} <strong>{kinds.map((k) => t(KIND_SHORT[k])).join(", ")}</strong></p>
+        <p className="mt-1 text-sm">{t("Kinds of change that matter here:")} <strong>{kinds.map((k) => t(KIND_LABEL[k])).join(", ")}</strong></p>
         <ul className="mt-3 space-y-3">
           {rows.map((r) => (
             <li key={r.id} className={`rounded-md border border-border p-3 ${r.count === 0 ? "opacity-70" : ""}`} data-row={r.id}>
@@ -118,7 +108,7 @@ export function TestMap({ genes, activeGene, onPickGene, gtr, needed, withCma, f
                     return (
                       <li key={k} className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm ${c.cls}`}>
                         <span aria-hidden="true">{c.icon}</span>
-                        <span>{t(KIND_SHORT[k])}: {r.cells[k] === "yes" && r.count > 1 ? t("{{n}} of {{total}} look for it", { n, total: r.count }) : t(c.word)}</span>
+                        <span>{t(KIND_LABEL[k])}: {t(c.word)}{r.cells[k] === "yes" && r.count > 1 ? ` (${n}/${r.count})` : ""}</span>
                       </li>
                     );
                   })}
@@ -131,12 +121,12 @@ export function TestMap({ genes, activeGene, onPickGene, gtr, needed, withCma, f
         <ul className="mt-1 space-y-1 text-[15px]">
           {over.map(({ kind, by }) => (
             <li key={kind}>
-              <strong>{t(KIND_SHORT[kind])}:</strong>{" "}
+              <strong>{t(KIND_LABEL[kind])}:</strong>{" "}
               {by.length ? t("looked for by {{tests}}", { tests: by.map((id) => t(ROW_LABEL[id])).join(", ") }) : t("no kind of test here clearly looks for this. Ask a genetics clinic or the lab.")}
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-muted-foreground">{t("From the methods labs list in the NIH Genetic Testing Registry and our hand-checked tests. 'Not clear' means the source does not say. Always check with the lab.")}</p>
+        <p className="mt-3 text-xs text-muted-foreground">{t("From the methods labs list in the NIH Genetic Testing Registry and our hand-checked tests. 'Unknown' means the source does not say. Always check with the lab.")}</p>
       </div>
     </Section>
   );
