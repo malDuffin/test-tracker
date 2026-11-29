@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Crimson+Pro:wght@400;600;700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -25,4 +24,44 @@
   :focus-visible { outline: 3px solid hsl(216 80% 45%); outline-offset: 2px; }
   label:has(> input.sr-only:focus-visible) { outline: 3px solid hsl(216 80% 45%); outline-offset: 2px; }
   summary:focus-visible { outline-offset: 4px; }
+}
+
+/* Reading settings passed from Rare Disease Planet (?font ?size ?spacing ?contrast ?cvd or rdp:ui-prefs).
+   Same attribute names and values as RDP. Tailwind sizes are in rem, so scaling <html> scales the page. */
+@layer base {
+  html[data-text-size="large"] { font-size: 112.5%; }
+  html[data-text-size="xl"] { font-size: 125%; }
+  html[data-text-size] body { font-size: 1rem; }
+  html[data-font="opendyslexia"] body, html[data-font="opendyslexia"] .font-serif, html[data-font="opendyslexia"] :is(input, select, button, textarea) {
+    font-family: "OpenDyslexic", "Open-Dyslexic", ui-sans-serif, sans-serif;
+  }
+  html[data-font="comic-sans"] body, html[data-font="comic-sans"] .font-serif, html[data-font="comic-sans"] :is(input, select, button, textarea) {
+    font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", ui-sans-serif, sans-serif;
+  }
+  html[data-spacing="comfortable"] body { line-height: 1.75; letter-spacing: 0.03em; word-spacing: 0.12em; }
+  html[data-spacing="comfortable"] :is(p, li, dd, dt, label, h2, h3) { line-height: 1.75; }
+  /* High contrast: black text, dark borders, solid white cards. */
+  html[data-contrast="high"] {
+    --foreground: 0 0% 0%;
+    --muted-foreground: 0 0% 15%;
+    --border: 0 0% 20%;
+    --primary: 216 60% 20%;
+    --card: 0 0% 100%;
+    --background: 0 0% 100%;
+  }
+  html[data-contrast="high"] :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+  /* Colour blind support (Okabe-Ito). Verdicts always show a word and an icon too. */
+  html[data-cvd="protan"] { --yes: 202 100% 35%; --no: 27 100% 38%; --partly: 50 90% 60%; }
+  html[data-cvd="tritan"] { --yes: 164 100% 25%; --no: 340 75% 40%; --partly: 0 0% 70%; }
+  html[data-cvd="mono"] { --yes: 0 0% 20%; --no: 0 0% 0%; --partly: 0 0% 75%; --unknown: 0 0% 45%; --primary: 0 0% 20%; }
+  /* Inside RDP's overlay: RDP draws the title bar, so start the content a little higher. */
+  [data-embed="rdp"] main > :first-child { margin-top: 0.75rem; }
+}
+
+/* Mobile first: every control is at least 44 px tall (WCAG 2.5.5), and the page never scrolls sideways. */
+@layer base {
+  :is(button, select, summary, input:not([type="radio"]):not([type="checkbox"]):not([type="range"])) { min-height: 44px; }
+  label:has(> input.sr-only) { min-height: 44px; display: inline-flex; align-items: center; }
+  html, body { overflow-x: hidden; }
+  main { overflow-wrap: anywhere; }
 }

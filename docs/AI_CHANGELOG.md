@@ -3,6 +3,39 @@
 Newest first. Times are Europe/London. Every AI adds an entry: what changed, tests, deploy state,
 unfinished work. Write GitHub state and deployed state separately.
 
+## 2026-11-29: RDP integration, mobile-first guide and test map (Grok Bot)
+
+Mal (29 Nov 2026): every app should work on its own but mainly integrate with RDP; mobile first for
+people new to it; when opened from RDP, highlight the genes and show which tests overlap.
+
+- Integration (src/lib/suite.ts): `?embed=rdp` (no double header), `?from=rdp`, RDP reading settings
+  (font, size, spacing, contrast, colour blind) from the URL and from origin-checked postMessage
+  (`rdp:ui-prefs`, `rdp:lang`), links to Variant Visual and Rare Disease Body carry the language.
+- Languages: the full RDP list. Added it, cy, gd, ur (RTL), bn, sw, id, machine translated offline
+  (NLLB-200 1.3B, not medically reviewed, see public/i18n/_meta.json). New strings translated into
+  every language the same way.
+- Mobile first: a three-step guide with big buttons (different text when RDP filled in the
+  condition, with "Show me the test map"), "Jump to" buttons, every control at least 44 px, no
+  sideways scrolling at 390 px.
+- Test map: see AI_HANDOVER "Test map". Uses only GTR methods and hand-checked abilities.
+- String extractor: `msg("...")` marks keys kept in tables. translate_ui.py: new languages, a check
+  that drops stray Latin words in non-Latin scripts, and EN_ONLY (names of kinds of test stay in
+  English, like lab and test names, because NLLB turned "Exome" and "Gene panel" into wrong words).
+  Test map chips reuse the already translated kind-of-change and verdict words. A few obviously
+  wrong machine translations were removed by hand so those lines show English.
+- Android mid-range (Mal, 29 Nov): web fonts no longer block the first paint. Checked in Chrome
+  Android emulation at 360 and 412 px, 4x CPU throttle, Slow 4G: first paint about 1.1 s, no
+  sideways scroll, no tap targets under 32 px, no console errors (local build). First load is about
+  82 KB JS + 157 KB catalogue + 10 KB registry index + one 25 KB gene shard, gzipped.
+- Tests: suite, postMessage, languages, test map (see commit). Headless checks (Chrome, 390 px and
+  1280 px, embedded in an RDP-origin parent page): no console errors, no overflow, header hidden when
+  embedded, settings and language applied from URL and messages, wrong-source message ignored.
+  Screenshots: /workspace/screenshots-testtracker/ (box only).
+- GitHub: merged to main via PR. Deployed: NOT deployed. Test Tracker still has no host (no Lovable
+  project exists; creating one sends a Lovable chat message and connecting GitHub needs Mal).
+- RDP: draft PR adds the link builder and an admin-preview "Genetic test options" link, inert
+  (TEST_TRACKER_URL null) until hosting exists.
+
 ## 2026-11-23 (evening): FSHD type picker, full translations (Grok Bot)
 
 Mal's FSHD decisions (23 Nov 2026, finalised in t2175): the variant box for FSHD becomes a type

@@ -1,121 +1,134 @@
 {
- "note": "All non-English files are machine translated (NLLB-200 distilled 1.3B, offline) and not medically reviewed. Missing keys fall back to English.",
- "updated": "2026-11-23",
+ "note": "All non-English files are machine translated (NLLB-200 distilled 1.3B, offline) and not medically reviewed. Missing keys fall back to English. Ulster Scots (sco-ulster) has no file yet and shows English.",
+ "updated": "2026-11-29",
  "languages": {
-  "fr": {
-   "translated": 351,
-   "fallbackToEnglish": 2,
-   "newFails": 2
+  "ar": {
+   "translated": 382,
+   "fallbackToEnglish": 10
+  },
+  "bn": {
+   "translated": 382,
+   "fallbackToEnglish": 10
+  },
+  "cy": {
+   "translated": 384,
+   "fallbackToEnglish": 8
   },
   "de": {
-   "translated": 352,
-   "fallbackToEnglish": 1,
-   "newFails": 1
-  },
-  "es": {
-   "translated": 352,
-   "fallbackToEnglish": 1,
-   "newFails": 1
-  },
-  "fi": {
-   "translated": 350,
-   "fallbackToEnglish": 3,
-   "newFails": 3
-  },
-  "nl": {
-   "translated": 352,
-   "fallbackToEnglish": 1,
-   "newFails": 1
-  },
-  "pt-BR": {
-   "translated": 352,
-   "fallbackToEnglish": 1,
-   "newFails": 1
-  },
-  "sv": {
-   "translated": 351,
-   "fallbackToEnglish": 2,
-   "newFails": 2
-  },
-  "ru": {
-   "translated": 352,
-   "fallbackToEnglish": 1,
-   "newFails": 1
-  },
-  "zh-Hans": {
-   "translated": 328,
-   "fallbackToEnglish": 25,
-   "newFails": 25
-  },
-  "zh-Hant": {
-   "translated": 299,
-   "fallbackToEnglish": 54,
-   "newFails": 54
-  },
-  "ar": {
-   "translated": 350,
-   "fallbackToEnglish": 3,
-   "newFails": 3
-  },
-  "fa": {
-   "translated": 349,
-   "fallbackToEnglish": 4,
-   "newFails": 4
-  },
-  "he": {
-   "translated": 350,
-   "fallbackToEnglish": 3,
-   "newFails": 3
-  },
-  "hi": {
-   "translated": 350,
-   "fallbackToEnglish": 3,
-   "newFails": 3
-  },
-  "tr": {
-   "translated": 350,
-   "fallbackToEnglish": 3,
-   "newFails": 3
-  },
-  "ga": {
-   "translated": 353,
-   "fallbackToEnglish": 0,
-   "newFails": 0
-  },
-  "vi": {
-   "translated": 352,
-   "fallbackToEnglish": 1,
-   "newFails": 1
-  },
-  "ja": {
-   "translated": 346,
-   "fallbackToEnglish": 7,
-   "newFails": 7
-  },
-  "ko": {
-   "translated": 348,
-   "fallbackToEnglish": 5,
-   "newFails": 5
-  },
-  "sk": {
-   "translated": 352,
-   "fallbackToEnglish": 1,
-   "newFails": 1
-  },
-  "hr": {
-   "translated": 348,
-   "fallbackToEnglish": 5,
-   "newFails": 5
-  },
-  "sr": {
-   "translated": 352,
-   "fallbackToEnglish": 1,
-   "newFails": 1
+   "translated": 384,
+   "fallbackToEnglish": 8
   },
   "el": {
-   "translated": 351,
-   "fallbackToEnglish": 2,
-   "newFails": 2
+   "translated": 383,
+   "fallbackToEnglish": 9
+  },
+  "es": {
+   "translated": 382,
+   "fallbackToEnglish": 10
+  },
+  "fa": {
+   "translated": 377,
+   "fallbackToEnglish": 15
+  },
+  "fi": {
+   "translated": 381,
+   "fallbackToEnglish": 11
+  },
+  "fr": {
+   "translated": 383,
+   "fallbackToEnglish": 9
+  },
+  "ga": {
+   "translated": 385,
+   "fallbackToEnglish": 7
+  },
+  "gd": {
+   "translated": 384,
+   "fallbackToEnglish": 8
+  },
+  "he": {
+   "translated": 378,
+   "fallbackToEnglish": 14
+  },
+  "hi": {
+   "translated": 382,
+   "fallbackToEnglish": 10
+  },
+  "hr": {
+   "translated": 380,
+   "fallbackToEnglish": 12
+  },
+  "id": {
+   "translated": 385,
+   "fallbackToEnglish": 7
+  },
+  "it": {
+   "translated": 383,
+   "fallbackToEnglish": 9
+  },
+  "ja": {
+   "translated": 376,
+   "fallbackToEnglish": 16
+  },
+  "ko": {
+   "translated": 380,
+   "fallbackToEnglish": 12
+  },
+  "nl": {
+   "translated": 384,
+   "fallbackToEnglish": 8
+  },
+  "pt-BR": {
+   "translated": 384,
+   "fallbackToEnglish": 8
+  },
+  "ru": {
+   "translated": 384,
+   "fallbackToEnglish": 8
+  },
+  "sk": {
+   "translated": 384,
+   "fallbackToEnglish": 8
+  },
+  "sr": {
+   "translated": 384,
+   "fallbackToEnglish": 8
+  },
+  "sv": {
+   "translated": 383,
+   "fallbackToEnglish": 9
+  },
+  "sw": {
+   "translated": 383,
+   "fallbackToEnglish": 9
+  },
+  "tr": {
+   "translated": 382,
+   "fallbackToEnglish": 10
+  },
+  "ur": {
+   "translated": 383,
+   "fallbackToEnglish": 9
+  },
+  "vi": {
+   "translated": 384,
+   "fallbackToEnglish": 8
+  },
+  "zh-Hans": {
+   "translated": 363,
+   "fallbackToEnglish": 29
+  },
+  "zh-Hant": {
+   "translated": 334,
+   "fallbackToEnglish": 58
   }
- }
+ },
+ "englishOnly": [
+  "Chromosomal microarray",
+  "Deletion and duplication test (for example MLPA)",
+  "Exome",
+  "Gene panel",
+  "Genome",
+  "Single gene test"
+ ]
 }
