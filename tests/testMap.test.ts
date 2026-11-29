@@ -44,5 +44,7 @@ describe("test map", () => {
     const a = gene([["A", 0, "x", F_SEQ, 2, "d"], ["B", 1, "y", F_SEQ, 2, "d"]]);
     const b = gene([["C", 1, "z", F_SEQ, 2, "d"], ["D", 2, "w", F_SEQ, 2, "d"]]);
     expect(labsForAllGenes({ G1: a, G2: b }, ["G1", "G2"])).toEqual({ perGene: { G1: 2, G2: 2 }, all: 1 });
+    // The full registry lab count is used per gene, even when the shard keeps only 40 labs.
+    expect(labsForAllGenes({ G1: { ...a, l: 57 } }, ["G1"]).perGene.G1).toBe(57);
   });
 });

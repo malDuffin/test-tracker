@@ -75,7 +75,8 @@ export function labsForAllGenes(data: Record<string, GtrGene | null>, genes: str
   let shared: Set<number> | undefined;
   for (const g of genes) {
     const labs = new Set<number>((data[g]?.t ?? []).map((t) => t[1]));
-    perGene[g] = labs.size;
+    // `l` is the registry's full lab count for the gene (the shard keeps at most 40 labs).
+    perGene[g] = data[g]?.l ?? labs.size;
     const prev: Set<number> | undefined = shared;
     shared = prev ? new Set<number>([...prev].filter((l) => labs.has(l))) : labs;
   }

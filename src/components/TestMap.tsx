@@ -88,8 +88,8 @@ export function TestMap({ genes, activeGene, onPickGene, gtr, needed, withCma, f
         {multi && (
           <p className="mt-3 rounded-md bg-accent px-3 py-2 text-[15px]">
             {multi.all > 0
-              ? t("Overlap: at least {{n}} labs list tests for all {{genes}} genes. A panel can look at them together.", { n: multi.all, genes: shown.length })
-              : t("We found no lab that lists tests for all {{genes}} genes. An exome or genome looks at almost all genes at once.", { genes: shown.length })}
+              ? t("Overlap: at least {{n}} labs list tests for all {{genes}} genes above. A panel can look at them together.", { n: multi.all, genes: shown.length })
+              : t("We found no lab that lists tests for all {{genes}} genes above. An exome or genome looks at almost all genes at once.", { genes: shown.length })}
           </p>
         )}
       </div>
@@ -111,11 +111,14 @@ export function TestMap({ genes, activeGene, onPickGene, gtr, needed, withCma, f
               {r.count > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {kinds.map((k) => {
-                    const c = CELL[r.cells[k] ?? "unknown"];
+                    const n = r.yes[k] ?? 0;
+                    // Only a few labs look for it: show it as "partly" so one lab does not paint the row green.
+                    const few = r.cells[k] === "yes" && r.count > 1 && n * 2 < r.count;
+                    const c = CELL[few ? "partial" : r.cells[k] ?? "unknown"];
                     return (
                       <li key={k} className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm ${c.cls}`}>
                         <span aria-hidden="true">{c.icon}</span>
-                        <span>{t(KIND_SHORT[k])}: {r.cells[k] === "yes" && r.count > 1 ? t("{{n}} of {{total}} look for it", { n: r.yes[k] ?? 0, total: r.count }) : t(c.word)}</span>
+                        <span>{t(KIND_SHORT[k])}: {r.cells[k] === "yes" && r.count > 1 ? t("{{n}} of {{total}} look for it", { n, total: r.count }) : t(c.word)}</span>
                       </li>
                     );
                   })}

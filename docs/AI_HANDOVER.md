@@ -87,6 +87,35 @@ docs/research/             research notes, plan and the draft lab data this app 
   fshd1-4q-deletion, custom. `specialMethods` on an option filters the special tests by GTR method
   (the 4q deletion option shows only optical mapping or molecular combing labs).
 
+## Rare Disease Planet integration (src/lib/suite.ts)
+
+Test Tracker works on its own and is opened by RDP. The contract (same names as RDP, SPJ and VV):
+
+- Link: `?from=rdp&name=<condition>&gene=<SYMBOL>&lang=<RDP code>`. RDP never sends variants,
+  profile data or tokens. `from=rdp` (or an RDP referrer, or `embed=rdp`) shows the "You came from
+  Rare Disease Planet" guide and the test map intro.
+- Overlay: `?embed=rdp` hides our header (RDP draws the title bar and close button) and the "Find
+  other families on Rare Disease Planet" link. A screen reader h1 stays.
+- Reading settings: `?font=opendyslexia|comic-sans ?size=large|xl ?spacing=comfortable
+  ?contrast=high ?cvd=protan|tritan|mono`, applied as data attributes on `<html>` (index.css).
+- Live changes while embedded: `{ type: "rdp:ui-prefs", source: "rare-disease-planet", prefs }` and
+  `{ type: "rdp:lang", source: "rare-disease-planet", lang }`. Accepted only when the page is in a
+  frame, the event comes from `window.parent`, and the origin is exactly one of `RDP_ORIGINS`
+  (rarediseaseplanet.com, www.rarediseaseplanet.com). Everything else is ignored.
+- Languages: the RDP list (32 codes incl. it, cy, gd, ur, bn, sw, id). Unknown codes fall back to
+  English. Ulster Scots has no file yet, so it shows English.
+- Nothing is stored (no localStorage, cookies or analytics); the guide shows on every visit.
+
+## Test map (src/lib/testMap.ts, src/components/TestMap.tsx)
+
+Mobile-first summary under the condition card: gene chips from the catalogue (tap to switch gene,
+lab count from the registry, "at least N labs list tests for all genes above" overlap line), then one
+card per kind of test (single gene, gene panel, deletion/duplication such as MLPA from GTR methods;
+exome, genome, microarray from the hand-checked offers) with a chip per needed kind of change, and a
+"Where tests overlap" list. Every cell comes from GTR methods or hand-checked abilities; when the
+source does not say, it shows "Not clear". A green chip held by fewer than half the labs shows as
+"Partly" with "n of N look for it".
+
 ## Data rules
 
 - Never invent a price, ability, programme, eligibility rule or country. Each price has a badge:
