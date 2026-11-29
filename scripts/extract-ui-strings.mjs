@@ -18,6 +18,8 @@ const unescape = (s) => JSON.parse(`"${s}"`);
 for (const f of files) {
   const src = fs.readFileSync(f, "utf8");
   for (const m of src.matchAll(/\bt\(\s*"((?:[^"\\]|\\.)*)"/g)) keys.add(unescape(m[1]));
+  // msg("...") marks an English key stored in a table and translated later with t(variable).
+  for (const m of src.matchAll(/\bmsg\(\s*"((?:[^"\\]|\\.)*)"/g)) keys.add(unescape(m[1]));
 }
 // Data files whose plain strings are shown through t()
 const DATA = ["src/lib/rules.ts", "src/lib/coverage.ts", "src/data/symptoms.ts", "src/data/publicRoutes.ts", "src/lib/format.ts"];

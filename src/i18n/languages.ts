@@ -1,4 +1,4 @@
-/** Languages Test Tracker is offered in: the same list as Rare Disease Planet and Rare Disease Body. */
+/** Languages Test Tracker is offered in: the same list as Rare Disease Planet (RDP passes its code as ?lang). */
 export type LanguageOption = {
   code: string;
   /** Native name shown in the picker. */
@@ -33,9 +33,16 @@ export const LANGUAGES: LanguageOption[] = [
   { code: "hr", label: "Hrvatski", english: "Croatian" },
   { code: "sr", label: "Српски", english: "Serbian" },
   { code: "el", label: "Ελληνικά", english: "Greek" },
+  { code: "it", label: "Italiano", english: "Italian" },
+  { code: "cy", label: "Cymraeg", english: "Welsh" },
+  { code: "gd", label: "Gàidhlig", english: "Scottish Gaelic" },
+  { code: "ur", label: "اردو", english: "Urdu" },
+  { code: "bn", label: "বাংলা", english: "Bengali" },
+  { code: "sw", label: "Kiswahili", english: "Swahili" },
+  { code: "id", label: "Bahasa Indonesia", english: "Indonesian" },
 ];
 
-const RTL_LANGUAGES = ["ar", "fa", "he"];
+const RTL_LANGUAGES = ["ar", "fa", "he", "ur"];
 
 export function isRtl(lang: string | undefined): boolean {
   return RTL_LANGUAGES.some((code) => (lang ?? "").toLowerCase().startsWith(code));
@@ -51,6 +58,7 @@ export function matchLanguage(tag: string | null | undefined): string | undefine
   if (lower.startsWith("pt")) return "pt-BR";
   if (lower.startsWith("sco")) return "sco-ulster";
   if (lower === "iw" || lower.startsWith("iw-")) return "he";
+  if (lower === "in" || lower.startsWith("in-")) return "id";
   if (lower === "sr" || lower.startsWith("sr-")) return "sr";
   const base = lower.split("-")[0];
   return LANGUAGES.find((l) => l.code.toLowerCase().split("-")[0] === base)?.code;

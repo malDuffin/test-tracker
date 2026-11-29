@@ -66,6 +66,9 @@ export function initialLanguage(param: string | null): string {
   return "en";
 }
 
+/** Marks an English key kept in a table (translated later with t(value)), so the string extractor finds it. */
+export const msg = (key: string): string => key;
+
 export function t(key: string, vars?: Record<string, string | number>): string {
   let s = dict[key] ?? key;
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{{${k}}}`).join(String(v));

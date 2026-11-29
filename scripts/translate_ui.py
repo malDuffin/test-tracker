@@ -25,6 +25,8 @@ CODES = {
     "fr": "fra_Latn", "ga": "gle_Latn", "he": "heb_Hebr", "hi": "hin_Deva", "hr": "hrv_Latn", "ja": "jpn_Jpan",
     "ko": "kor_Hang", "nl": "nld_Latn", "pt-BR": "por_Latn", "ru": "rus_Cyrl", "sk": "slk_Latn", "sr": "srp_Cyrl",
     "sv": "swe_Latn", "tr": "tur_Latn", "vi": "vie_Latn", "zh-Hans": "zho_Hans", "zh-Hant": "zho_Hant",
+    "it": "ita_Latn", "cy": "cym_Latn", "gd": "gla_Latn", "ur": "urd_Arab", "bn": "ben_Beng", "sw": "swh_Latn",
+    "id": "ind_Latn",
 }
 # Words kept exactly as they are (names, abbreviations, gene-like tokens)
 KEEP = ["Test Tracker", "Rare Disease Planet", "Rare Disease Body", "Variant Visual", "Genome Medical", "Northway Clinic",
@@ -58,6 +60,7 @@ CJK = {"ja", "zh-Hans", "zh-Hant", "ko"}
 # Letters the target language may use besides Latin (names, gene symbols stay Latin).
 SCRIPT = {
     "ar": r"\u0600-\u06FF", "fa": r"\u0600-\u06FF\u200c", "he": r"\u0590-\u05FF", "hi": r"\u0900-\u097F",
+    "ur": r"\u0600-\u06FF\u200c", "bn": r"\u0980-\u09FF",
     "ru": r"\u0400-\u04FF", "sr": r"\u0400-\u04FF", "el": r"\u0370-\u03FF\u1F00-\u1FFF",
     "ja": r"\u3040-\u30FF\u4E00-\u9FFF\u3000-\u303F\uFF00-\uFFEF", "zh-Hans": r"\u4E00-\u9FFF\u3000-\u303F\uFF00-\uFFEF",
     "zh-Hant": r"\u4E00-\u9FFF\u3000-\u303F\uFF00-\uFFEF", "ko": r"\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F\u4E00-\u9FFF",

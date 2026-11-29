@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { t } from "@/i18n";
+import { getLanguage, msg, t } from "@/i18n";
+import { suiteHref } from "@/lib/suite";
 import type { Condition } from "@/lib/catalogue";
 import { profileFor, KIND_LABEL, type Profile } from "@/lib/rules";
 import { classifyVariant } from "@/lib/variant";
@@ -13,6 +14,8 @@ import { routesFor } from "@/data/publicRoutes";
 import { KITS, kitLine } from "@/data/consumer";
 import { SYMPTOMS } from "@/data/symptoms";
 import { countryName, formatDate } from "@/lib/format";
+import { TestMap } from "./TestMap";
+import { jumpTo } from "@/lib/jump";
 import { Card, Checked, Field, PriceList, Section, SourceLink, VerdictBadge } from "./ui";
 import type { Doctor } from "./Form";
 
@@ -173,8 +176,8 @@ function SpecialTests({ group, meta, country }: { group: GtrSpecial; meta: GtrMe
   );
 }
 
-export function Results({ condition, gene, variantText, choice, symptoms, country, nation, doctor, meta, undiagnosed }: {
-  condition: Condition | null; gene: string | null; variantText: string; choice?: SubtypeChoice | null; symptoms: string[]; country: string | null; nation: string | null; doctor: Doctor | null; meta: GtrMeta | null; undiagnosed: boolean;
+export function Results({ condition, gene, variantText, choice, symptoms, country, nation, doctor, meta, undiagnosed, embedded = false, fromRdp = false }: {
+  condition: Condition | null; gene: string | null; variantText: string; choice?: SubtypeChoice | null; symptoms: string[]; country: string | null; nation: string | null; doctor: Doctor | null; meta: GtrMeta | null; undiagnosed: boolean; embedded?: boolean; fromRdp?: boolean;
 }) {
   const subSet = useMemo(() => (undiagnosed ? null : subtypeSetFor(condition)), [condition, undiagnosed]);
   const subOpt = useMemo(() => subtypeOption(subSet, choice?.id ?? null), [subSet, choice?.id]);
@@ -262,6 +265,22 @@ export function Results({ condition, gene, variantText, choice, symptoms, countr
           </>
         )}
       </Card>
+
+      <nav aria-label={t("Jump to")} className="mt-3 flex flex-wrap gap-2">
+        {([
+          ["map", msg("Test map"), !undiagnosed && profile.category !== "nongene" && genes.length > 0],
+          ["free", msg("Free routes"), true],
+          ["gene", msg("Tests for this gene"), !undiagnosed && !!activeGene && profile.category !== "nongene"],
+          ["broad", msg("Broad tests"), true],
+        ] as [string, string, boolean][]).filter(([, , show]) => show).map(([id, label]) => (
+          <button key={id} type="button" className="min-h-11 rounded-full border-2 border-border bg-white px-4 py-2 text-[15px] font-medium" onClick={() => jumpTo(id)}>{t(label)}</button>
+        ))}
+      </nav>
+
+      {!undiagnosed && profile.category !== "nongene" && (
+        <TestMap genes={genes} activeGene={activeGene} onPickGene={setPickedGene} gtr={gtrGene === activeGene ? gtr : null}
+          needed={needed} withCma={profile.category === "region"} fromRdp={fromRdp} />
+      )}
 
       {/* Free routes first */}
       <Section id="free" title={t("Free routes to check first")}>
@@ -423,9 +442,9 @@ export function Results({ condition, gene, variantText, choice, symptoms, countr
         <Card>
           <ul className="list-disc space-y-1 ps-6">
             <li>{t("Talk to a genetic counsellor or doctor before you pay for a test.")}</li>
-            <li><a className="underline" href="https://rarediseaseplanet.com" target="_blank" rel="noopener noreferrer">{t("Find other families on Rare Disease Planet")}</a></li>
-            {activeGene && <li><a className="underline" href={`https://exoneditor.com/?gene=${encodeURIComponent(activeGene)}`} target="_blank" rel="noopener noreferrer">{t("See {{gene}} in Variant Visual", { gene: activeGene })}</a></li>}
-            {condition && !undiagnosed && <li><a className="underline" href={`https://rarediseasebody.com/?disease=${encodeURIComponent(condition.label)}`} target="_blank" rel="noopener noreferrer">{t("See how it can affect the body in Rare Disease Body")}</a></li>}
+            {!embedded && <li><a className="underline" href={suiteHref("https://rarediseaseplanet.com/", {}, getLanguage())} target="_blank" rel="noopener noreferrer">{t("Find other families on Rare Disease Planet")}</a></li>}
+            {activeGene && <li><a className="underline" href={suiteHref("https://exoneditor.com/", { gene: activeGene }, getLanguage())} target="_blank" rel="noopener noreferrer">{t("See {{gene}} in Variant Visual", { gene: activeGene })}</a></li>}
+            {condition && !undiagnosed && <li><a className="underline" href={suiteHref("https://rarediseasebody.com/", { disease: condition.label }, getLanguage())} target="_blank" rel="noopener noreferrer">{t("See how it can affect the body in Rare Disease Body")}</a></li>}
           </ul>
         </Card>
       </Section>

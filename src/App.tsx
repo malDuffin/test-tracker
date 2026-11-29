@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { LANGUAGES, getLanguage, initialLanguage, setLanguage, t, useLang } from "@/i18n";
 import { parseParams } from "@/lib/params";
+import { applyPrefs, cameFromRdp, isEmbedded, prefsFromSearch, readSuiteMessage } from "@/lib/suite";
+import { Guide } from "@/components/Guide";
+import { jumpTo } from "@/lib/jump";
 import { loadCatalogue, type Catalogue, type Condition } from "@/lib/catalogue";
 import { loadGtrMeta, type GtrMeta } from "@/lib/gtr";
 import { ConditionSearch, CountryPicker, DoctorPicker, SubtypePicker, SymptomPicker, VariantInput, type Doctor } from "@/components/Form";
@@ -10,7 +13,12 @@ import { formatDate } from "@/lib/format";
 import { CHECKED, UDNF } from "@/data/labs";
 
 // Read once. Nothing passed in is stored anywhere (no localStorage, cookies or analytics).
-const params = parseParams(typeof window !== "undefined" ? window.location.search : "");
+const search = typeof window !== "undefined" ? window.location.search : "";
+const params = parseParams(search);
+// Opened by Rare Disease Planet in its overlay: RDP shows the title bar, so we hide ours.
+const embedded = isEmbedded(search);
+const fromRdp = cameFromRdp(search, typeof document !== "undefined" ? document.referrer : "");
+
 
 export default function App() {
   const lang = useLang();
@@ -25,9 +33,23 @@ export default function App() {
   const [country, setCountry] = useState<string | null>(params.country);
   const [nation, setNation] = useState<string | null>(params.nation);
   const [doctor, setDoctor] = useState<Doctor | null>(null);
+  const [linked, setLinked] = useState<string | null>(null);
   const [subtype, setSubtype] = useState<SubtypeChoice>({ id: "unknown" });
   const subtypeSet = useMemo(() => (mode === "known" ? subtypeSetFor(condition) : null), [condition, mode]);
   const choice: SubtypeChoice | null = subtypeSet ? (subtypeSet.options.some((o) => o.id === subtype.id) ? subtype : { id: subtypeSet.options[0].id }) : null;
+
+  // Reading settings from RDP: URL first, then live changes over a checked postMessage channel.
+  useEffect(() => {
+    applyPrefs(prefsFromSearch(search));
+    if (!embedded) return;
+    const onMessage = (event: MessageEvent) => {
+      const m = readSuiteMessage(event);
+      if (m?.kind === "prefs") applyPrefs(m.prefs);
+      else if (m?.kind === "lang") void setLanguage(m.lang);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
 
   useEffect(() => {
     setLanguage(initialLanguage(params.lang));
@@ -37,6 +59,7 @@ export default function App() {
         const hit = c.resolve(params.name, params.gene);
         if (hit) {
           setCondition(hit);
+          setLinked(hit.label);
           setSubtype(choiceFromParams(subtypeSetFor(hit), params.subtype, params.variant, params.d4z4Ru, params.d4z4Hap) ?? { id: "unknown" });
         }
         else if (params.name) setUnmatchedName(params.name);
@@ -57,8 +80,11 @@ export default function App() {
   const langLabel = useMemo(() => LANGUAGES.find((l) => l.code === lang)?.english ?? lang, [lang]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground" data-embed={embedded ? "rdp" : undefined}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">{t("Skip to main content")}</a>
+      {embedded ? (
+        <h1 className="sr-only">Test Tracker</h1>
+      ) : (
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div>
@@ -73,6 +99,7 @@ export default function App() {
           </div>
         </div>
       </header>
+      )}
 
       <main id="main" className="mx-auto max-w-3xl px-4 pb-16">
         {machine && (
@@ -81,6 +108,8 @@ export default function App() {
           </p>
         )}
         <p className="mt-5 text-lg">{t("Find a genetic test that looks for your condition. See what it costs, whether you need a doctor, and what it might miss.")}</p>
+
+        <Guide key={linked ?? "none"} filledName={linked} fromRdp={fromRdp} onJump={jumpTo} />
 
         <div className="mt-4 rounded-lg border-2 border-primary/30 bg-card p-4" role="note" aria-label={t("Important")}>
           <p className="font-semibold">{t("This is general information, not medical advice.")}</p>
@@ -118,7 +147,7 @@ export default function App() {
         </form>
 
         {showResults && (
-          <Results condition={mode === "known" ? condition : null} gene={mode === "known" ? gene : null} variantText={subtypeSet ? "" : variant} choice={choice} symptoms={symptoms} country={country} nation={nation} doctor={doctor} meta={meta} undiagnosed={mode === "undiagnosed"} />
+          <Results condition={mode === "known" ? condition : null} gene={mode === "known" ? gene : null} variantText={subtypeSet ? "" : variant} choice={choice} symptoms={symptoms} country={country} nation={nation} doctor={doctor} meta={meta} undiagnosed={mode === "undiagnosed"} embedded={embedded} fromRdp={fromRdp} />
         )}
       </main>
 
