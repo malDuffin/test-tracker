@@ -3,6 +3,16 @@
 Newest first. Times are Europe/London. Every AI adds an entry: what changed, tests, deploy state,
 unfinished work. Write GitHub state and deployed state separately.
 
+## 2026-12-02 Shared development handover: AGENTS.md guide, state snapshot (Grok Bot)
+
+Requested by Mal (2 Dec 2026): make sure everything is pushed to GitHub so another AI can edit and Grok Bot can continue after it, and say what each side must update.
+
+GitHub changes (docs only, no code, no migration): `AGENTS.md` gains a tool-neutral "Shared development guide for any AI" section (project facts, commands, key places, test baseline, handoff protocol, standing rules); `docs/AI_HANDOVER.md` gets a "Current state snapshot" at the top (not deployed, baseline).
+Deployed: not republished (docs only). The live app is unchanged.
+Push audit: no unpushed legitimate work was found in this repo's clones on the box; stale local branches are all merged or tied to PRs. Held PRs were not touched.
+Tests: not run (docs only).
+Next AI: follow the handoff protocol in `AGENTS.md`; replace the snapshot in `docs/AI_HANDOVER.md` when you finish.
+
 ## 2026-11-29: RDP integration, mobile-first guide and test map (Grok Bot)
 
 Mal (29 Nov 2026): every app should work on its own but mainly integrate with RDP; mobile first for

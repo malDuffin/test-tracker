@@ -4,6 +4,20 @@ Read this before changing anything, then add your session to `docs/AI_CHANGELOG.
 tests, deploy state, unfinished work; GitHub state and deployed state written separately).
 Rules for every AI: `AGENTS.md`.
 
+<!-- STATE-SNAPSHOT:BEGIN -->
+## Current state snapshot (2 Dec 2026, written by Grok Bot)
+
+Read this first. Where an older section below disagrees with this snapshot, this snapshot wins. GitHub state and deployed state are different things: a merged PR is not live until someone publishes it and the live `data-commit-sha` has been checked.
+
+- **Deployed:** nowhere. No Lovable hosting project exists yet (needs Mal to create one and connect GitHub, then publish with `deploy_project`).
+- **GitHub `main`:** `cfd6a22e` (v1 plus docs). Test baseline: 70 vitest tests passing at v1; re-run to confirm.
+- **Linked work:** RDP draft PR #298 (link from a condition to Test Tracker) waits for hosting and stays untouched.
+- **Pending approvals:** none.
+
+When you finish, replace this snapshot with your own (date, who you are, main SHA, live SHA, unfinished work, baseline, pending approvals).
+
+<!-- STATE-SNAPSHOT:END -->
+
 ## What it is
 
 A free, static web app in the Rare Disease Planet suite. Families pick a condition or gene (or "No
