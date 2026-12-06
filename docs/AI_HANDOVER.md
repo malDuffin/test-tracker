@@ -1,5 +1,19 @@
 # AI Handover Guide: Test Tracker
 
+## 6 December 2026 · Codex · Planet backgrounds across the suite
+
+Planet passes its resolved light or dark mode and chrome hue on app launch. Changes reach open frames without reloading them, including Body nested inside Variant Visual and Movement nested inside Body. The receiver preserves standalone settings and gives high contrast precedence.
+
+| App | Merged application commit | Observed production commit |
+| --- | --- | --- |
+| planet | `cf443dec0443144f589afb7995361d1276a98fe3` | `c9d8895ede03f7ec9d8a6712825d1e69ce9f58ba` |
+| body | `6796b5a1b69720cc067ea369247e980877f9306b` | `83b04d01561ac73bae0c4c54d4ca52dabd55d8f7` |
+| exon | `3ec8220284f3eb5b66ec10ed4a8d3241b2014dc0` | `73cc3f076c01d2f41b61a387f47768c93207c315` |
+| motion | `938a4278c718df08b692bbe33af39af78b320a17` | `4f37d85996e418205d187d0f5027f2a7f8ca88fc` |
+
+All seven production builds passed. Pixel 5 Chromium and iPhone 13 WebKit profiles exercised first load, nested palette updates and standalone launches. The six receiver builds rendered the themed background on both profiles. The Variant Visual Bun button suite could not load a Vite-only import.meta.glob dependency. Two publishing requests per authorized project remained pending at verification. Zero Lovable chat credits. No database migration.
+
+
 Read this before changing anything, then add your session to `docs/AI_CHANGELOG.md` (what changed,
 tests, deploy state, unfinished work; GitHub state and deployed state written separately).
 Rules for every AI: `AGENTS.md`.
