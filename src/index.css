@@ -65,3 +65,25 @@
   html, body { overflow-x: hidden; }
   main { overflow-wrap: anywhere; }
 }
+
+/* Session-only backdrop from Rare Disease Planet. High contrast keeps its own surfaces. */
+html[data-rdp-mode="dark"] {
+  --rdp-base: hsl(var(--rdp-hue), 35%, 10%);
+  --rdp-page: radial-gradient(120% 90% at 15% 0%, oklch(.32 .11 calc(var(--rdp-hue) + 20) / 65%), transparent 60%),
+    radial-gradient(100% 80% at 90% 15%, oklch(.30 .09 calc(var(--rdp-hue) - 35) / 55%), transparent 55%),
+    linear-gradient(180deg, oklch(.17 .045 var(--rdp-hue)), oklch(.12 .035 calc(var(--rdp-hue) - 5)));
+  --rdp-ink: #f7f7fa;
+}
+html[data-rdp-mode="light"] {
+  --rdp-base: hsl(var(--rdp-hue), 35%, 96%);
+  --rdp-page: radial-gradient(120% 90% at 15% 0%, oklch(.90 .07 calc(var(--rdp-hue) + 20) / 85%), transparent 60%),
+    radial-gradient(100% 80% at 90% 15%, oklch(.90 .06 calc(var(--rdp-hue) - 35) / 80%), transparent 55%),
+    linear-gradient(180deg, oklch(.98 .012 calc(var(--rdp-hue) + 5)), oklch(.93 .025 var(--rdp-hue)));
+  --rdp-ink: #201827;
+}
+html[data-rdp-theme]:not([data-contrast="high"]) :is(body, .min-h-screen.bg-background) {
+  background-color: var(--rdp-base);
+  background-image: var(--rdp-page);
+}
+
+html[data-rdp-theme]:not([data-contrast="high"]) #main > p:not([role]) { color: var(--rdp-ink); }
