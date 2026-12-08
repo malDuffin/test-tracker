@@ -3,123 +3,123 @@
  "updated": "2026-11-29",
  "languages": {
   "ar": {
-   "translated": 382,
+   "translated": 386,
    "fallbackToEnglish": 10
   },
   "bn": {
-   "translated": 382,
+   "translated": 386,
    "fallbackToEnglish": 10
   },
   "cy": {
-   "translated": 384,
+   "translated": 388,
    "fallbackToEnglish": 8
   },
   "de": {
-   "translated": 384,
+   "translated": 388,
    "fallbackToEnglish": 8
   },
   "el": {
-   "translated": 383,
+   "translated": 387,
    "fallbackToEnglish": 9
   },
   "es": {
-   "translated": 382,
+   "translated": 386,
    "fallbackToEnglish": 10
   },
   "fa": {
-   "translated": 377,
+   "translated": 381,
    "fallbackToEnglish": 15
   },
   "fi": {
-   "translated": 381,
+   "translated": 385,
    "fallbackToEnglish": 11
   },
   "fr": {
-   "translated": 383,
+   "translated": 387,
    "fallbackToEnglish": 9
   },
   "ga": {
-   "translated": 385,
+   "translated": 389,
    "fallbackToEnglish": 7
   },
   "gd": {
-   "translated": 384,
+   "translated": 388,
    "fallbackToEnglish": 8
   },
   "he": {
-   "translated": 378,
+   "translated": 382,
    "fallbackToEnglish": 14
   },
   "hi": {
-   "translated": 382,
+   "translated": 386,
    "fallbackToEnglish": 10
   },
   "hr": {
-   "translated": 380,
+   "translated": 384,
    "fallbackToEnglish": 12
   },
   "id": {
-   "translated": 385,
+   "translated": 389,
    "fallbackToEnglish": 7
   },
   "it": {
-   "translated": 383,
+   "translated": 387,
    "fallbackToEnglish": 9
   },
   "ja": {
-   "translated": 376,
+   "translated": 380,
    "fallbackToEnglish": 16
   },
   "ko": {
-   "translated": 380,
+   "translated": 384,
    "fallbackToEnglish": 12
   },
   "nl": {
-   "translated": 384,
+   "translated": 388,
    "fallbackToEnglish": 8
   },
   "pt-BR": {
-   "translated": 384,
+   "translated": 388,
    "fallbackToEnglish": 8
   },
   "ru": {
-   "translated": 384,
+   "translated": 388,
    "fallbackToEnglish": 8
   },
   "sk": {
-   "translated": 384,
+   "translated": 388,
    "fallbackToEnglish": 8
   },
   "sr": {
-   "translated": 384,
+   "translated": 388,
    "fallbackToEnglish": 8
   },
   "sv": {
-   "translated": 383,
+   "translated": 387,
    "fallbackToEnglish": 9
   },
   "sw": {
-   "translated": 383,
+   "translated": 387,
    "fallbackToEnglish": 9
   },
   "tr": {
-   "translated": 382,
+   "translated": 386,
    "fallbackToEnglish": 10
   },
   "ur": {
-   "translated": 383,
+   "translated": 387,
    "fallbackToEnglish": 9
   },
   "vi": {
-   "translated": 384,
+   "translated": 388,
    "fallbackToEnglish": 8
   },
   "zh-Hans": {
-   "translated": 363,
+   "translated": 367,
    "fallbackToEnglish": 29
   },
   "zh-Hant": {
-   "translated": 334,
+   "translated": 338,
    "fallbackToEnglish": 58
   }
  },
