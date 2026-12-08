@@ -1,4 +1,18 @@
 
+## 8 Dec 2026, 20:03 London | Grok Bot | Animated 404 page (Test Tracker)
+
+- Request: Mal asked (8 Dec 2026) to add the three.js animated 404 page from Sourany Phomhome's LinkedIn post to all apps. A floating 4, 0 and 4 sit on simulated water behind the heading, with a prominent Go to home button (and Go back when there is history).
+- Licence: the "Lost at Sea" repo (souranyp-stack/lost-at-sea) has no licence file, so no code was copied. This is an original, much lighter implementation (1D wave-equation water, digits drawn with THREE.Shape). Credit and design notes are in `src/components/not-found/README.md`.
+- GitHub: PR #5 (squash `14518d2310cc08e61cbb40e396bfae72786ca0ac`).
+- Where: `src/components/NotFoundRoute.tsx` (own i18n: `t`, `useLang`, `setLanguage`), rendered by `src/main.tsx` when `isKnownPath` in `src/lib/route.ts` is false (the app has no router). Four strings were added to `public/i18n/en.json` and the 30 translated language files (`_meta.json` counts raised by 4); Ulster Scots has no file and shows English. `three` and `@types/three` were added. The theme observer also watches `data-rdp-mode` and `data-contrast`. The shared component lives in `src/components/not-found/` (`waterSim.ts`, `quality.ts`, `palette.ts`, `digits.ts`, `tideScene.ts`, `NotFoundScene.tsx`, `NotFoundPage.tsx`, `not-found.css`).
+- Behaviour: three.js loads by dynamic import only on the 404 route, after a plain accessible 404 (heading, text, Go to home) shows instantly. Phones get a pixel ratio cap of 1.25, fewer columns and bubbles and no antialiasing; the scene pauses when the tab is hidden and steps its quality down below about 24 fps. A static CSS version shows for prefers-reduced-motion, no WebGL, Save-Data, 2G or 1 GB devices. The colours are read from the page background and primary button, so Light, Dark and `?rdpTheme=` follow the app. Real h1 ("404. Page not found"), visible focus, canvas hidden from assistive tech.
+- Copy: translated into 30 language files plus English; the copy test fails on any em or en dash.
+- Tests: `tests/notFoundWater.test.ts`, `tests/notFoundCopy.test.ts` and `tests/route.test.ts`. Typecheck, 138 tests and build pass.
+- Bundle: Main chunk unchanged apart from a small wrapper; the page chunk is 6 KB gzip and three.js (143 KB gzip) loads only on the 404 path.
+- Deployed: not deployed. Test Tracker has no Lovable host, so this change is on GitHub only.
+- Not done: none known. Live screenshots are in `/workspace/shots-share/404-*.png` on the box (not in git).
+- No migration. No secrets. No Lovable chat credits.
+
 ## 6 December 2026 · Codex · Planet backgrounds across the suite
 
 Planet passes its resolved light or dark mode and chrome hue on app launch. Changes reach open frames without reloading them, including Body nested inside Variant Visual and Movement nested inside Body. The receiver preserves standalone settings and gives high contrast precedence.
