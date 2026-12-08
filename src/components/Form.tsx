@@ -33,7 +33,7 @@ export function ConditionSearch({ catalogue, value, onPick, initialText }: { cat
         aria-describedby={`${id}-hint`}
         aria-activedescendant={open && results[active] ? `${id}-opt-${active}` : undefined}
         autoComplete="off"
-        className="mt-1 w-full rounded-md border border-border bg-white px-3 py-2.5 text-base"
+        className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base"
         value={q}
         placeholder={catalogue ? t("Start typing a name") : t("Loading conditions…")}
         onChange={(e) => {
@@ -53,7 +53,7 @@ export function ConditionSearch({ catalogue, value, onPick, initialText }: { cat
         }}
       />
       {open && results.length > 0 && (
-        <ul id={`${id}-list`} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-md border border-border bg-white shadow-lg">
+        <ul id={`${id}-list`} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-md border border-border bg-surface shadow-lg">
           {results.map((r, i) => (
             <li
               id={`${id}-opt-${i}`}
@@ -83,7 +83,7 @@ export function VariantInput({ value, onChange }: { value: string; onChange: (v:
     <div>
       <label htmlFor={id} className="block font-medium">{t("The exact change, if you know it (optional)")}</label>
       <p id={`${id}-h`} className="text-sm text-muted-foreground">{t("Copy it from a report, for example c.1234A>G, deletion of exons 45 to 50, or CGG repeat. It is not saved.")}</p>
-      <input id={id} aria-describedby={`${id}-h`} type="text" autoComplete="off" className="mt-1 w-full rounded-md border border-border bg-white px-3 py-2.5 text-base" value={value} onChange={(e) => onChange(e.target.value)} />
+      <input id={id} aria-describedby={`${id}-h`} type="text" autoComplete="off" className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base" value={value} onChange={(e) => onChange(e.target.value)} />
     </div>
   );
 }
@@ -91,7 +91,7 @@ export function VariantInput({ value, onChange }: { value: string; onChange: (v:
 function Toggle({ pressed, onClick, children }: { pressed: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" aria-pressed={pressed} onClick={onClick}
-      className={`rounded-md border px-3 py-2 text-start text-[15px] font-medium ${pressed ? "border-primary bg-primary text-primary-foreground" : "border-border bg-white"}`}>
+      className={`rounded-md border px-3 py-2 text-start text-[15px] font-medium ${pressed ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface"}`}>
       {children}
     </button>
   );
@@ -150,7 +150,7 @@ export function SubtypePicker({ set, value, onChange }: { set: SubtypeSet; value
       {opt.custom && (
         <div className="mt-2">
           <label htmlFor={`${id}-c`} className="block font-medium">{t("What does your report say?")}</label>
-          <input id={`${id}-c`} type="text" autoComplete="off" maxLength={200} className="mt-1 w-full rounded-md border border-border bg-white px-3 py-2.5 text-base"
+          <input id={`${id}-c`} type="text" autoComplete="off" maxLength={200} className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base"
             value={value.custom ?? ""} onChange={(e) => onChange({ ...value, custom: e.target.value })} />
           <p className="mt-1 text-sm text-muted-foreground">{t("We show it back as written, starting with 'Custom:'. It is not saved.")}</p>
           {(() => {
@@ -181,7 +181,7 @@ export function SymptomPicker({ value, onChange }: { value: string[]; onChange: 
       <legend className="font-medium">{t("Which areas are affected? Pick any that fit.")}</legend>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         {SYMPTOMS.map((s) => (
-          <label key={s.id} className="flex cursor-pointer items-start gap-2 rounded-md border border-border bg-white p-2.5">
+          <label key={s.id} className="flex cursor-pointer items-start gap-2 rounded-md border border-border bg-surface p-2.5">
             <input type="checkbox" className="mt-1 h-4 w-4" checked={value.includes(s.id)} onChange={(e) => onChange(e.target.checked ? [...value, s.id] : value.filter((x) => x !== s.id))} />
             <span>{t(s.label)}</span>
           </label>
@@ -199,7 +199,7 @@ export function CountryPicker({ country, nation, onCountry, onNation }: { countr
     <div className="grid gap-3 sm:grid-cols-2">
       <div>
         <label htmlFor={id} className="block font-medium">{t("Where do you live?")}</label>
-        <select id={id} className="mt-1 w-full rounded-md border border-border bg-white px-3 py-2.5 text-base" value={country ?? ""} onChange={(e) => onCountry(e.target.value || null)}>
+        <select id={id} className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base" value={country ?? ""} onChange={(e) => onCountry(e.target.value || null)}>
           <option value="">{t("Choose a country")}</option>
           {options.map((o) => <option key={o.c} value={o.c}>{o.n}</option>)}
         </select>
@@ -207,7 +207,7 @@ export function CountryPicker({ country, nation, onCountry, onNation }: { countr
       {country === "GB" && (
         <div>
           <label htmlFor={`${id}-n`} className="block font-medium">{t("Which part of the UK?")}</label>
-          <select id={`${id}-n`} className="mt-1 w-full rounded-md border border-border bg-white px-3 py-2.5 text-base" value={nation ?? ""} onChange={(e) => onNation(e.target.value || null)}>
+          <select id={`${id}-n`} className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base" value={nation ?? ""} onChange={(e) => onNation(e.target.value || null)}>
             <option value="">{t("Show all")}</option>
             <option value="eng">{t("England")}</option>
             <option value="sct">{t("Scotland")}</option>
@@ -227,7 +227,7 @@ export function DoctorPicker({ value, onChange }: { value: Doctor | null; onChan
       <legend className="font-medium">{t("Do you have a doctor or genetic counsellor who can order a test?")}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {opts.map(([v, l]) => (
-          <label key={v} className={`cursor-pointer rounded-md border px-4 py-2 ${value === v ? "border-primary bg-primary text-primary-foreground" : "border-border bg-white"}`}>
+          <label key={v} className={`cursor-pointer rounded-md border px-4 py-2 ${value === v ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface"}`}>
             <input type="radio" name="doctor" className="sr-only" checked={value === v} onChange={() => onChange(v)} />
             {t(l)}
           </label>

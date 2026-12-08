@@ -3,6 +3,7 @@ import { LANGUAGES, getLanguage, initialLanguage, setLanguage, t, useLang } from
 import { parseParams } from "@/lib/params";
 import { applyPrefs, cameFromRdp, isEmbedded, prefsFromSearch, readSuiteMessage } from "@/lib/suite";
 import { Guide } from "@/components/Guide";
+import { AppearanceToggle } from "@/components/AppearanceToggle";
 import { jumpTo } from "@/lib/jump";
 import { loadCatalogue, type Catalogue, type Condition } from "@/lib/catalogue";
 import { loadGtrMeta, type GtrMeta } from "@/lib/gtr";
@@ -81,7 +82,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background text-foreground" data-embed={embedded ? "rdp" : undefined}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">{t("Skip to main content")}</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2">{t("Skip to main content")}</a>
       {embedded ? (
         <h1 className="sr-only">Test Tracker</h1>
       ) : (
@@ -91,9 +92,10 @@ export default function App() {
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("Part of Rare Disease Planet")}</p>
             <h1 className="font-serif text-3xl font-bold leading-tight">Test Tracker</h1>
           </div>
-          <div>
+          <div className="flex flex-wrap items-end gap-3">
+            <AppearanceToggle />
             <label htmlFor="lang" className="sr-only">{t("Language")}</label>
-            <select id="lang" className="rounded-md border border-border bg-white px-2 py-1.5 text-sm" value={lang} onChange={(e) => setLanguage(e.target.value)}>
+            <select id="lang" className="rounded-md border border-border bg-surface px-2 py-1.5 text-sm" value={lang} onChange={(e) => setLanguage(e.target.value)}>
               {LANGUAGES.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.label}</option>)}
             </select>
           </div>
@@ -102,6 +104,11 @@ export default function App() {
       )}
 
       <main id="main" className="mx-auto max-w-3xl px-4 pb-16">
+        {embedded && (
+          <div className="mt-3 flex justify-end">
+            <AppearanceToggle />
+          </div>
+        )}
         {machine && (
           <p className="mt-3 rounded-md border border-border bg-accent px-3 py-2 text-sm" role="note">
             {t("This page was translated by a computer and may have mistakes. Lab and programme details are in English.")} <span className="sr-only">({langLabel})</span>
@@ -125,7 +132,7 @@ export default function App() {
             <legend className="font-medium">{t("What are you looking for?")}</legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {([["known", "I know the condition or gene"], ["undiagnosed", "No diagnosis yet"]] as const).map(([v, l]) => (
-                <label key={v} className={`cursor-pointer rounded-md border px-4 py-2 ${mode === v ? "border-primary bg-primary text-primary-foreground" : "border-border bg-white"}`}>
+                <label key={v} className={`cursor-pointer rounded-md border px-4 py-2 ${mode === v ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface"}`}>
                   <input type="radio" name="mode" className="sr-only" checked={mode === v} onChange={() => setMode(v)} />
                   {t(l)}
                 </label>

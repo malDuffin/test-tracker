@@ -17,6 +17,15 @@ All seven production builds passed. Pixel 5 Chromium and iPhone 13 WebKit profil
 Newest first. Times are Europe/London. Every AI adds an entry: what changed, tests, deploy state,
 unfinished work. Write GitHub state and deployed state separately.
 
+## 2026-12-08 Light, Dark and Auto appearance (Grok Bot)
+
+Requested by Mal (8 Dec 2026): every Rare Disease Planet web app gets a Light, Dark and Auto theme, using the Variant Visual pattern (Planet's theme is only the starting default; a choice made in the app wins for the visit).
+
+GitHub changes (no migration, no secrets): `src/lib/planet-background.ts` replaced with the shared module (Planet handshake, session override, Auto follows `prefers-color-scheme`); new `src/components/AppearanceToggle.tsx` in the header (a small row above the form when embedded); dark HSL tokens, a `surface` colour and a `no-ink` text colour in `src/index.css` and `tailwind.config.ts` (`bg-white` replaced by `bg-surface`); five new strings in all 31 `public/i18n/*.json` files (Ulster Scots has no file yet and shows English). First visit stays Light. The choice is kept in sessionStorage only, so "nothing is stored on the device" still holds. High contrast keeps light surfaces in both themes; the Planet backdrop now follows the mode actually shown.
+Deployed: nowhere (no Lovable hosting project exists yet), so nothing live changed.
+Tests: 127 vitest pass (14 theme-override, 3 toggle); `tsc` clean; production build ok. Screenshots checked in Chromium (dark, Auto with a dark system) and WebKit (Planet dark with a Light override).
+Unfinished: no inline script before first paint, so a non-default choice can flash for a moment on load. Translations of the five strings are new and not reviewed by a native speaker.
+
 ## 2026-12-02 Shared development handover: AGENTS.md guide, state snapshot (Grok Bot)
 
 Requested by Mal (2 Dec 2026): make sure everything is pushed to GitHub so another AI can edit and Grok Bot can continue after it, and say what each side must update.
