@@ -1,0 +1,118 @@
+/* 404 page layout. Colours come from the app's own theme tokens through Tailwind classes. */
+.nf-page {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  /* Let the page scroll vertically on small screens; sideways drags make waves. */
+  touch-action: pan-y;
+}
+
+.nf-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Text and buttons sit above the water; only the buttons catch clicks. */
+.nf-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem 38vh;
+  text-align: center;
+  pointer-events: none;
+}
+.nf-content > * {
+  pointer-events: auto;
+}
+@media (max-height: 520px) {
+  .nf-content {
+    padding-bottom: 2rem;
+  }
+}
+
+/* The animated canvas lives here and fades in once its first frame is drawn. */
+.nf-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.nf-page[data-live="true"] .nf-canvas {
+  opacity: 1;
+}
+
+/* Static version: big 404 resting on two layers of water. */
+.nf-static {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s ease;
+}
+.nf-page[data-live="true"] .nf-static {
+  opacity: 0;
+}
+.nf-static-digits {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 21%;
+  text-align: center;
+  font-size: clamp(4.5rem, 24vw, 12rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  opacity: 0.55;
+  user-select: none;
+}
+.nf-wave {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  height: 28%;
+  fill: currentColor;
+}
+.nf-wave-back {
+  bottom: 12%;
+  opacity: 0.2;
+}
+.nf-wave-front {
+  bottom: 0;
+  height: 26%;
+  opacity: 0.32;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nf-wave-back {
+    animation: nf-drift 9s ease-in-out infinite alternate;
+  }
+  .nf-wave-front {
+    animation: nf-drift 7s ease-in-out infinite alternate-reverse;
+  }
+  .nf-static-digits {
+    animation: nf-bob 5s ease-in-out infinite alternate;
+  }
+}
+@keyframes nf-drift {
+  from {
+    transform: translateX(-2.5%);
+  }
+  to {
+    transform: translateX(2.5%);
+  }
+}
+@keyframes nf-bob {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-1.5%) rotate(1deg);
+  }
+}
