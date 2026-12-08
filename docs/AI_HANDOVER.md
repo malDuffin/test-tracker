@@ -1,5 +1,15 @@
 # AI Handover Guide: Test Tracker
 
+## 8 Dec 2026 · Grok Bot · Animated 404 page
+
+- What: unknown routes show a floating 404 on simulated water with a Go to home button. Code is in `src/components/not-found/`; read its README for the design, the licence decision (inspired by Sourany Phomhome's "Lost at Sea", no code copied) and how to tune it.
+- Wiring: `src/components/NotFoundRoute.tsx` (own i18n: `t`, `useLang`, `setLanguage`), rendered by `src/main.tsx` when `isKnownPath` in `src/lib/route.ts` is false (the app has no router). Four strings were added to `public/i18n/en.json` and the 30 translated language files (`_meta.json` counts raised by 4); Ulster Scots has no file and shows English. `three` and `@types/three` were added. The theme observer also watches `data-rdp-mode` and `data-contrast`.
+- GitHub: PR #5 (squash `14518d2310cc08e61cbb40e396bfae72786ca0ac`).
+- Tests: `tests/notFoundWater.test.ts`, `tests/notFoundCopy.test.ts` and `tests/route.test.ts`. Typecheck, 138 tests and build pass.
+- Deploy state: GitHub main has it; nothing is deployed because Test Tracker has no Lovable host.
+- To continue: keep the page lazy (do not import `tideScene` from the main bundle), keep the strings translated through this app's own i18n, and keep the copy free of em and en dashes. If you add a language, add the four 404 strings too (the copy test will tell you).
+- Unfinished: nothing known.
+
 ## 6 December 2026 · Codex · Planet backgrounds across the suite
 
 Planet passes its resolved light or dark mode and chrome hue on app launch. Changes reach open frames without reloading them, including Body nested inside Variant Visual and Movement nested inside Body. The receiver preserves standalone settings and gives high contrast precedence.
