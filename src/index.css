@@ -8,6 +8,7 @@
     --background: 209 40% 96%;
     --foreground: 222 47% 11%;
     --card: 210 40% 99%;
+    --surface: 0 0% 100%; /* Inputs and chips sit on this. */
     --primary: 216 30% 26%;
     --primary-foreground: 210 19% 98%;
     --muted: 215 20% 65%;
@@ -18,7 +19,27 @@
     --partly: 42 95% 55%;
     --no: 0 70% 40%;
     --unknown: 215 16% 40%;
+    --no-ink: var(--no); /* The "no" colour when used as text. */
   }
+  /* Dark theme (Light, Dark or Auto in the header). Badges keep their dark fills with white
+     text, so verdicts stay legible. Set before the high contrast and colour blind rules below,
+     so those still win. */
+  html[data-theme="dark"] {
+    --background: 222 30% 9%;
+    --foreground: 210 25% 94%;
+    --card: 222 24% 14%;
+    --surface: 222 22% 17%;
+    --primary: 210 65% 75%;
+    --primary-foreground: 222 40% 10%;
+    --muted: 215 15% 62%;
+    --muted-foreground: 215 18% 74%;
+    --accent: 215 30% 22%;
+    --border: 215 18% 32%;
+    --no-ink: 0 90% 72%;
+  }
+  html[data-theme="dark"] body { background-color: hsl(var(--background)); }
+  html[data-theme="dark"]:not([data-contrast="high"]) :focus-visible,
+  html[data-theme="dark"]:not([data-contrast="high"]) label:has(> input.sr-only:focus-visible) { outline-color: hsl(216 95% 72%); }
   html { -webkit-text-size-adjust: 100%; }
   body { @apply font-sans antialiased; font-size: 16px; line-height: 1.5; }
   :focus-visible { outline: 3px solid hsl(216 80% 45%); outline-offset: 2px; }
@@ -40,7 +61,7 @@
   }
   html[data-spacing="comfortable"] body { line-height: 1.75; letter-spacing: 0.03em; word-spacing: 0.12em; }
   html[data-spacing="comfortable"] :is(p, li, dd, dt, label, h2, h3) { line-height: 1.75; }
-  /* High contrast: black text, dark borders, solid white cards. */
+  /* High contrast: black text, dark borders, solid white cards (also when the theme is dark). */
   html[data-contrast="high"] {
     --foreground: 0 0% 0%;
     --muted-foreground: 0 0% 15%;
@@ -48,12 +69,18 @@
     --primary: 216 60% 20%;
     --card: 0 0% 100%;
     --background: 0 0% 100%;
+    --surface: 0 0% 100%;
+    --accent: 205 60% 92%;
+    --primary-foreground: 210 19% 98%;
+    --muted: 215 20% 65%;
+    --no-ink: var(--no);
   }
   html[data-contrast="high"] :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
   /* Colour blind support (Okabe-Ito). Verdicts always show a word and an icon too. */
   html[data-cvd="protan"] { --yes: 202 100% 35%; --no: 27 100% 38%; --partly: 50 90% 60%; }
   html[data-cvd="tritan"] { --yes: 164 100% 25%; --no: 340 75% 40%; --partly: 0 0% 70%; }
   html[data-cvd="mono"] { --yes: 0 0% 20%; --no: 0 0% 0%; --partly: 0 0% 75%; --unknown: 0 0% 45%; --primary: 0 0% 20%; }
+  html[data-theme="dark"][data-cvd="mono"] { --yes: 0 0% 35%; --no: 0 0% 12%; --primary: 0 0% 82%; }
   /* Inside RDP's overlay: RDP draws the title bar, so start the content a little higher. */
   [data-embed="rdp"] main > :first-child { margin-top: 0.75rem; }
 }

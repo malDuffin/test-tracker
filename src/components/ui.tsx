@@ -47,7 +47,7 @@ export function Checked({ source }: { source: Source }) {
   return (
     <span className="text-xs text-muted-foreground">
       {t("Last checked {{date}}", { date: formatDate(source.checked) })}
-      {isStale(source.checked) && <strong className="ml-1 text-no">{t("(may be out of date)")}</strong>}
+      {isStale(source.checked) && <strong className="ml-1 text-no-ink">{t("(may be out of date)")}</strong>}
       {" · "}
       <SourceLink source={source}>{t("Source")}: {hostOf(source)}</SourceLink>
     </span>

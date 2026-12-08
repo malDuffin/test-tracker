@@ -29,7 +29,7 @@ export function Guide({ filledName, fromRdp, onJump }: { filledName: string | nu
             {t("Go to the test map")}
           </button>
         )}
-        <button type="button" className="min-h-11 rounded-md border-2 border-border bg-white px-4 py-2 font-semibold" onClick={() => setOpen(false)}>
+        <button type="button" className="min-h-11 rounded-md border-2 border-border bg-surface px-4 py-2 font-semibold" onClick={() => setOpen(false)}>
           {t("Close this guide")}
         </button>
       </div>

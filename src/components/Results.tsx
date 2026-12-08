@@ -25,7 +25,7 @@ function CoverageNotes({ cov, knownVariant }: { cov: CoverageResult; knownVarian
   return (
     <div className="mt-2 text-sm">
       <p>{t(cov.reason)}</p>
-      {knownVariant && (cov.verdict === "no" || cov.verdict === "partly") && <p className="font-semibold text-no">{t("May miss this change.")}</p>}
+      {knownVariant && (cov.verdict === "no" || cov.verdict === "partly") && <p className="font-semibold text-no-ink">{t("May miss this change.")}</p>}
       {cov.found.length > 0 && <p>✓ {t("Looks for:")} {cov.found.map((k) => t(KIND_LABEL[k])).join("; ")}</p>}
       {cov.missing.length > 0 && <p>✕ {t("Cannot find:")} {cov.missing.map((k) => t(KIND_LABEL[k])).join("; ")}</p>}
       {cov.unclear.length > 0 && <p>? {t("Not clear, ask the lab:")} {cov.unclear.map((k) => t(KIND_LABEL[k])).join("; ")}</p>}
@@ -139,7 +139,7 @@ function GeneTests({ gene, data, meta, profile, known, country, needed }: { gene
         </Card>
       ))}
       {rows.length > 8 && (
-        <button type="button" className="rounded-md border border-border bg-white px-4 py-2 font-medium" onClick={() => setAll(!all)} aria-expanded={all}>
+        <button type="button" className="rounded-md border border-border bg-surface px-4 py-2 font-medium" onClick={() => setAll(!all)} aria-expanded={all}>
           {all ? t("Show fewer") : t("Show all {{n}} labs", { n: rows.length })}
         </button>
       )}
@@ -273,7 +273,7 @@ export function Results({ condition, gene, variantText, choice, symptoms, countr
           ["gene", msg("Tests for this gene"), !undiagnosed && !!activeGene && profile.category !== "nongene"],
           ["broad", msg("Broad tests"), true],
         ] as [string, string, boolean][]).filter(([, , show]) => show).map(([id, label]) => (
-          <button key={id} type="button" className="min-h-11 rounded-full border-2 border-border bg-white px-4 py-2 text-[15px] font-medium" onClick={() => jumpTo(id)}>{t(label)}</button>
+          <button key={id} type="button" className="min-h-11 rounded-full border-2 border-border bg-surface px-4 py-2 text-[15px] font-medium" onClick={() => jumpTo(id)}>{t(label)}</button>
         ))}
       </nav>
 
@@ -355,7 +355,7 @@ export function Results({ condition, gene, variantText, choice, symptoms, countr
           {genes.length > 1 && (
             <div>
               <label htmlFor="gene-pick" className="font-medium">{t("Show tests for gene:")}</label>{" "}
-              <select id="gene-pick" className="rounded-md border border-border bg-white px-2 py-1.5" value={activeGene ?? ""} onChange={(e) => setPickedGene(e.target.value)}>
+              <select id="gene-pick" className="rounded-md border border-border bg-surface px-2 py-1.5" value={activeGene ?? ""} onChange={(e) => setPickedGene(e.target.value)}>
                 {genes.map((g) => <option key={g} value={g}>{g}</option>)}
               </select>
             </div>
@@ -409,7 +409,7 @@ export function Results({ condition, gene, variantText, choice, symptoms, countr
             {KITS.map((k) => {
               const line = kitLine(k, undiagnosed ? profile.needed : needed, known);
               return (
-                <li key={k.id} className="rounded-md border border-border bg-white p-3">
+                <li key={k.id} className="rounded-md border border-border bg-surface p-3">
                   <h3 className="font-semibold">{k.name} <span className="text-sm font-normal text-muted-foreground">({k.kind === "chip" ? t("chip test") : t("consumer genome")})</span></h3>
                   <p className="mt-1 text-sm font-medium">{t(line.text, line.parts ? { what: line.parts.map((p) => t(p)).join(", ") } : undefined)}</p>
                   {k.lowDepth && <p className="mt-1 text-sm">{k.lowDepth}</p>}

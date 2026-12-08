@@ -21,7 +21,7 @@ const CELL: Record<Ability, { icon: string; word: string; cls: string }> = {
   // Same words as the verdict badges (already translated), so short chips do not get new machine translations.
   yes: { icon: "✓", word: msg("Yes"), cls: "bg-yes text-white" },
   partial: { icon: "◐", word: msg("Partly"), cls: "bg-partly text-black" },
-  unknown: { icon: "?", word: msg("Unknown"), cls: "bg-white text-foreground border border-border" },
+  unknown: { icon: "?", word: msg("Unknown"), cls: "bg-surface text-foreground border border-border" },
   no: { icon: "✕", word: msg("No"), cls: "bg-no text-white" },
 };
 
@@ -66,7 +66,7 @@ export function TestMap({ genes, activeGene, onPickGene, gtr, needed, withCma, f
             return (
               <li key={g}>
                 <button type="button" onClick={() => onPickGene(g)} aria-pressed={on}
-                  className={`min-h-11 rounded-full border-2 px-4 py-2 font-semibold ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-white"}`}>
+                  className={`min-h-11 rounded-full border-2 px-4 py-2 font-semibold ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface"}`}>
                   {g}
                   {multi && <span className="ms-2 text-sm font-normal">{t("{{n}} labs", { n: multi.perGene[g] ?? 0 })}</span>}
                 </button>

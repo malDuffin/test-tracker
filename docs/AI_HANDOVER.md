@@ -23,6 +23,7 @@ Rules for every AI: `AGENTS.md`.
 
 Read this first. Where an older section below disagrees with this snapshot, this snapshot wins. GitHub state and deployed state are different things: a merged PR is not live until someone publishes it and the live `data-commit-sha` has been checked.
 
+- **Appearance (8 Dec 2026):** Light, Dark and Auto added (code only, see `docs/AI_CHANGELOG.md`). Test baseline is now 127 vitest tests.
 - **Deployed:** nowhere. No Lovable hosting project exists yet (needs Mal to create one and connect GitHub, then publish with `deploy_project`).
 - **GitHub `main`:** `cfd6a22e` (v1 plus docs). Test baseline: 70 vitest tests passing at v1; re-run to confirm.
 - **Linked work:** RDP draft PR #298 (link from a condition to Test Tracker) waits for hosting and stays untouched.
@@ -132,7 +133,14 @@ Test Tracker works on its own and is opened by RDP. The contract (same names as 
   (rarediseaseplanet.com, www.rarediseaseplanet.com). Everything else is ignored.
 - Languages: the RDP list (32 codes incl. it, cy, gd, ur, bn, sw, id). Unknown codes fall back to
   English. Ulster Scots has no file yet, so it shows English.
-- Nothing is stored (no localStorage, cookies or analytics); the guide shows on every visit.
+- Nothing is stored on the device (no localStorage, cookies or analytics); the guide shows on every visit.
+- Appearance (Light, Dark, Auto): `src/lib/planet-background.ts` and `src/components/AppearanceToggle.tsx`
+  (header, or a small row above the form when embedded). First visit is Light; Auto follows the device live.
+  Planet's `?rdpTheme=<mode>-<hue>` (and `rdp:background` messages) is only the starting default: a choice made
+  here wins for the visit and Planet re-sending the same theme is ignored. The choice is kept in
+  sessionStorage only (tab session), so the "nothing is stored" promise holds. Colours are HSL tokens in
+  `index.css` (`html[data-theme="dark"]`); use `bg-surface` for inputs and chips, never `bg-white`.
+  High contrast keeps its own light surfaces in both themes.
 
 ## Test map (src/lib/testMap.ts, src/components/TestMap.tsx)
 
