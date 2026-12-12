@@ -1,3 +1,7 @@
+## 12 December 2026 · Bilingual language options
+
+https://github.com/malDuffin/test-tracker/pull/7 merged at `848f7cbe9225e8c1327e4089b8c6aa7b905986a8`. Merged and awaiting publication. Tests and production build passed. No database changes. Zero Lovable chat credits.
+
 # AI Handover Guide: Test Tracker
 
 ## 8 Dec 2026 · Grok Bot · Animated 404 page
