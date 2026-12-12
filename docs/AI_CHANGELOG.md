@@ -160,3 +160,12 @@ GitHub as the source of truth.
 - Unfinished: Lovable hosting project and GitHub connect (needs Mal), public routes for more
   countries, Irish private options, clinical review of rules, suite links into Test Tracker from
   VV/RDP/RDB, central "report a wrong price" flow.
+
+## 12 December 2026 · Bilingual language options
+
+Language pickers show the native name followed by its translation in the current interface language. Identical names appear once. No database changes.
+
+12 December 2026 · Bilingual language options
+
+https://github.com/malDuffin/test-tracker/pull/7 merged at `848f7cbe9225e8c1327e4089b8c6aa7b905986a8`. Merged and awaiting publication. Tests and production build passed. No database changes. Zero Lovable chat credits.
+
