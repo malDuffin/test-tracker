@@ -1,3 +1,4 @@
+import { languageOption } from "./language-option";
 import { useEffect, useMemo, useState } from "react";
 import { LANGUAGES, getLanguage, initialLanguage, setLanguage, t, useLang } from "@/i18n";
 import { parseParams } from "@/lib/params";
@@ -96,7 +97,7 @@ export default function App() {
             <AppearanceToggle />
             <label htmlFor="lang" className="sr-only">{t("Language")}</label>
             <select id="lang" className="rounded-md border border-border bg-surface px-2 py-1.5 text-sm" value={lang} onChange={(e) => setLanguage(e.target.value)}>
-              {LANGUAGES.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.label}</option>)}
+              {LANGUAGES.map((l) => <option key={l.code} value={l.code} dir="ltr">{languageOption(l.label, l.code, lang)}</option>)}
             </select>
           </div>
         </div>
