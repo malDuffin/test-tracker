@@ -168,17 +168,11 @@ export default function App() {
                 initialText={condition?.label ?? unmatchedName ?? undefined}
                 loading={!!catalogueRequest && !catalogue && !catalogueFailed}
                 onSearchStart={() => setCatalogueRequest((request) => request || 1)}
+                onRetry={catalogueFailed ? () => {
+                  setCatalogueFailed(false);
+                  setCatalogueRequest((request) => request + 1);
+                } : undefined}
               />
-              {catalogueFailed && (
-                <div role="alert">
-                  <button type="button" className="rounded-lg border border-primary px-3 py-2 font-medium" onClick={() => {
-                    setCatalogueFailed(false);
-                    setCatalogueRequest((request) => request + 1);
-                  }}>
-                    {t("Could not load conditions. Try again")}
-                  </button>
-                </div>
-              )}
               {subtypeSet && choice ? <SubtypePicker set={subtypeSet} value={choice} onChange={setSubtype} /> : <VariantInput value={variant} onChange={setVariant} />}
             </>
           ) : (

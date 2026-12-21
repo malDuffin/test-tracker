@@ -1,4 +1,5 @@
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
+import { RefreshCw } from "lucide-react";
 import { unitsFromEcoRIkb, type SubtypeChoice, type SubtypeSet } from "@/data/subtypes";
 import { t, useLang } from "@/i18n";
 import type { Catalogue, Condition } from "@/lib/catalogue";
@@ -8,14 +9,16 @@ import { countryName } from "@/lib/format";
 
 export type Doctor = "yes" | "no" | "unsure";
 
-export function ConditionSearch({ catalogue, value, onPick, initialText, onSearchStart, loading }: {
+export function ConditionSearch({ catalogue, value, onPick, initialText, onSearchStart, loading, onRetry }: {
   catalogue: Catalogue | null;
   value: Condition | null;
   onPick: (c: Condition | null) => void;
   initialText?: string;
   onSearchStart: () => void;
   loading: boolean;
+  onRetry?: () => void;
 }) {
+  const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState(initialText ?? value?.label ?? "");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -31,13 +34,14 @@ export function ConditionSearch({ catalogue, value, onPick, initialText, onSearc
       <label htmlFor={`${id}-in`} className="block font-medium">{t("Condition or gene")}</label>
       <p id={`${id}-hint`} className="text-sm text-muted-foreground">{t("For example Duchenne, Angelman syndrome or KDM5B")}</p>
       <input
+        ref={input}
         id={`${id}-in`}
         type="text"
         role="combobox"
         aria-expanded={open && results.length > 0}
         aria-controls={`${id}-list`}
         aria-autocomplete="list"
-        aria-describedby={`${id}-hint`}
+        aria-describedby={onRetry ? `${id}-hint ${id}-error` : `${id}-hint`}
         aria-activedescendant={open && results[active] ? `${id}-opt-${active}` : undefined}
         autoComplete="off"
         className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base placeholder:text-muted-foreground"
@@ -52,7 +56,10 @@ export function ConditionSearch({ catalogue, value, onPick, initialText, onSearc
           if (value && e.target.value !== value.label) onPick(null);
         }}
         onFocus={() => { onSearchStart(); setOpen(true); }}
-        onBlur={() => setTimeout(() => setOpen(false), 150)}
+        onBlur={() => setTimeout(() => {
+          // The retry button can return focus before this delayed touch dismissal runs.
+          if (document.activeElement !== input.current) setOpen(false);
+        }, 150)}
         onKeyDown={(e) => {
           if (!results.length) return;
           if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, results.length - 1)); setOpen(true); }
@@ -62,8 +69,25 @@ export function ConditionSearch({ catalogue, value, onPick, initialText, onSearc
         }}
       />
       {loading && <p role="status" className="mt-1 text-sm">{t("Loading conditions…")}</p>}
+      {onRetry && (
+        <div role="alert" className="mt-2 rounded-lg border border-border bg-accent p-3">
+          <p id={`${id}-error`} className="text-sm font-medium">{t("Could not load the list of conditions.")}</p>
+          <button
+            type="button"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-md bg-primary px-3 py-2 font-semibold text-primary-foreground sm:w-auto"
+            onClick={() => {
+              onRetry();
+              // Reopen the existing search without a second tap. Leave deep links alone.
+              if (q.trim()) input.current?.focus();
+            }}
+          >
+            <RefreshCw aria-hidden="true" size={17} className="shrink-0" />
+            {t("Try again")}
+          </button>
+        </div>
+      )}
       {open && results.length > 0 && (
-        <ul id={`${id}-list`} role="listbox" className="absolute z-20 mt-1 max-h-[min(18rem,40dvh)] w-full overflow-auto overscroll-contain rounded-md border border-border bg-surface shadow-lg">
+        <ul id={`${id}-list`} role="listbox" className="sm:absolute z-20 mt-2 max-h-[min(18rem,40dvh)] w-full overflow-auto overscroll-contain rounded-md border border-border bg-surface shadow-lg">
           {results.map((r, i) => (
             <li
               id={`${id}-opt-${i}`}

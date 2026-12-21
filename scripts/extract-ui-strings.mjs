@@ -55,7 +55,7 @@ const consumer = fs.readFileSync(path.join(ROOT, "src/data/consumer.ts"), "utf8"
 for (const m of consumer.matchAll(/text: "((?:[^"\\]|\\.)*)"/g)) keys.add(unescape(m[1]));
 for (const s of ["repeats", "methylation", "missing or extra pieces"]) keys.add(s);
 // Short labels passed through t() from arrays
-for (const s of ["Yes", "No", "Not sure", "Partly", "Unknown", "I know the condition or gene", "No diagnosis yet"]) keys.add(s);
+for (const s of ["Light", "Dark", "Auto", "Yes", "No", "Not sure", "Partly", "Unknown", "I know the condition or gene", "No diagnosis yet"]) keys.add(s);
 // Programme sponsor note
 keys.add("Free sponsored programmes are paid for by drug companies. They usually receive anonymised (de-identified) results and your clinician's contact details.");
 // Symptom label/panel (label: is skipped above)

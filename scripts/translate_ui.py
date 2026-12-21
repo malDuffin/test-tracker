@@ -142,7 +142,7 @@ def main():
     meta_path = os.path.join(I18N, "_meta.json")
     meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
     meta.update({
-        "note": "All non-English files are machine translated (NLLB-200 distilled 1.3B, offline) and not medically reviewed. Missing keys fall back to English.",
+        "note": "Machine translations include NLLB-200 and AI-assisted UI copy. They have not been medically reviewed. Missing keys fall back to English. Ulster Scots has partial coverage.",
         "updated": datetime.date.today().isoformat(),
         "languages": {**meta.get("languages", {}), **stats},
     })
