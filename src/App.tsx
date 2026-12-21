@@ -1,5 +1,6 @@
 import { languageOption } from "./language-option";
 import { useEffect, useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { LANGUAGES, getLanguage, initialLanguage, setLanguage, t, useLang } from "@/i18n";
 import { parseParams } from "@/lib/params";
 import { applyPrefs, cameFromRdp, isEmbedded, prefsFromSearch, readSuiteMessage } from "@/lib/suite";
@@ -25,6 +26,9 @@ const fromRdp = cameFromRdp(search, typeof document !== "undefined" ? document.r
 export default function App() {
   const lang = useLang();
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
+  // Resolve links immediately. Other visitors only need this index when starting a search.
+  const [catalogueRequest, setCatalogueRequest] = useState(params.name || params.gene ? 1 : 0);
+  const [catalogueFailed, setCatalogueFailed] = useState(false);
   const [meta, setMeta] = useState<GtrMeta | null>(null);
   const [mode, setMode] = useState<"known" | "undiagnosed">(params.undiagnosed ? "undiagnosed" : "known");
   const [condition, setCondition] = useState<Condition | null>(null);
@@ -55,7 +59,14 @@ export default function App() {
 
   useEffect(() => {
     setLanguage(initialLanguage(params.lang));
+    loadGtrMeta().then(setMeta).catch(() => setMeta(null));
+  }, []);
+
+  useEffect(() => {
+    if (!catalogueRequest) return;
+    let current = true;
     loadCatalogue().then((c) => {
+      if (!current) return;
       setCatalogue(c);
       if (params.name || params.gene) {
         const hit = c.resolve(params.name, params.gene);
@@ -66,9 +77,11 @@ export default function App() {
         }
         else if (params.name) setUnmatchedName(params.name);
       }
+    }).catch(() => {
+      if (current) setCatalogueFailed(true);
     });
-    loadGtrMeta().then(setMeta).catch(() => setMeta(null));
-  }, []);
+    return () => { current = false; };
+  }, [catalogueRequest]);
 
   const pickCondition = (c: Condition | null) => {
     setCondition(c);
@@ -93,10 +106,10 @@ export default function App() {
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("Part of Rare Disease Planet")}</p>
             <h1 className="font-serif text-3xl font-bold leading-tight">Test Tracker</h1>
           </div>
-          <div className="flex flex-wrap items-end gap-3">
+          <div className="flex w-full min-w-0 items-end gap-3 sm:w-auto sm:flex-wrap">
             <AppearanceToggle />
             <label htmlFor="lang" className="sr-only">{t("Language")}</label>
-            <select id="lang" className="rounded-md border border-border bg-surface px-2 py-1.5 text-sm" value={lang} onChange={(e) => setLanguage(e.target.value)}>
+            <select id="lang" className="w-0 flex-1 rounded-md sm:w-auto sm:flex-auto border border-border bg-surface px-2 py-1.5 text-sm" value={lang} onChange={(e) => setLanguage(e.target.value)}>
               {LANGUAGES.map((l) => <option key={l.code} value={l.code} dir="ltr">{languageOption(l.label, l.code, lang)}</option>)}
             </select>
           </div>
@@ -115,25 +128,28 @@ export default function App() {
             {t("This page was translated by a computer and may have mistakes. Lab and programme details are in English.")} <span className="sr-only">({langLabel})</span>
           </p>
         )}
-        <p className="mt-5 text-lg">{t("Find a genetic test that looks for your condition. See what it costs, whether you need a doctor, and what it might miss.")}</p>
+        <p className="mt-3 text-base sm:mt-5 sm:text-lg">{t("Find a genetic test that looks for your condition. See what it costs, whether you need a doctor, and what it might miss.")}</p>
 
         <Guide key={linked ?? "none"} filledName={linked} fromRdp={fromRdp} onJump={jumpTo} />
 
-        <div className="mt-4 rounded-lg border-2 border-primary/30 bg-card p-4" role="note" aria-label={t("Important")}>
-          <p className="font-semibold">{t("This is general information, not medical advice.")}</p>
-          <ul className="mt-1 list-disc ps-6 text-[15px]">
+        <details className="group mt-2 rounded-lg border border-border bg-card px-3 py-1 text-sm" aria-label={t("Important")}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-2 font-semibold">
+            {t("This is general information, not medical advice.")}
+            <ChevronDown size={20} aria-hidden="true" className="shrink-0 group-open:rotate-180" />
+          </summary>
+          <ul className="mb-2 list-disc space-y-1 ps-6 text-[15px]">
             <li>{t("A genetic counsellor or doctor can help you choose the right test.")}</li>
             <li>{t("We are not paid by any lab or programme. There are no affiliate links and no sponsors.")}</li>
             <li>{t("Prices change often. Always get a written quote from the lab before you pay.")}</li>
           </ul>
-        </div>
+        </details>
 
-        <form className="mt-6 space-y-5 rounded-lg border border-border bg-card p-4 shadow-sm" onSubmit={(e) => e.preventDefault()} aria-label={t("Tell us about the test you need")}>
+        <form className="mt-3 space-y-4 rounded-xl border border-border bg-card p-3 shadow-sm sm:mt-6 sm:space-y-5 sm:p-4" onSubmit={(e) => e.preventDefault()} aria-label={t("Tell us about the test you need")}>
           <fieldset>
             <legend className="font-medium">{t("What are you looking for?")}</legend>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {([["known", "I know the condition or gene"], ["undiagnosed", "No diagnosis yet"]] as const).map(([v, l]) => (
-                <label key={v} className={`cursor-pointer rounded-md border px-4 py-2 ${mode === v ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface"}`}>
+                <label key={v} className={`cursor-pointer justify-center rounded-lg border px-2 py-2 text-center text-sm font-medium sm:px-4 sm:text-base ${mode === v ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface"}`}>
                   <input type="radio" name="mode" className="sr-only" checked={mode === v} onChange={() => setMode(v)} />
                   {t(l)}
                 </label>
@@ -144,7 +160,25 @@ export default function App() {
           {mode === "known" ? (
             <>
               {unmatchedName && <p className="rounded bg-partly/20 px-3 py-2 text-sm" role="status">{t("We could not find '{{name}}' in our list. Try searching below.", { name: unmatchedName })}</p>}
-              <ConditionSearch key={condition?.label ?? unmatchedName ?? "empty"} catalogue={catalogue} value={condition} onPick={pickCondition} initialText={condition?.label ?? unmatchedName ?? undefined} />
+              <ConditionSearch
+                key={linked ?? unmatchedName ?? "empty"}
+                catalogue={catalogue}
+                value={condition}
+                onPick={pickCondition}
+                initialText={condition?.label ?? unmatchedName ?? undefined}
+                loading={!!catalogueRequest && !catalogue && !catalogueFailed}
+                onSearchStart={() => setCatalogueRequest((request) => request || 1)}
+              />
+              {catalogueFailed && (
+                <div role="alert">
+                  <button type="button" className="rounded-lg border border-primary px-3 py-2 font-medium" onClick={() => {
+                    setCatalogueFailed(false);
+                    setCatalogueRequest((request) => request + 1);
+                  }}>
+                    {t("Could not load conditions. Try again")}
+                  </button>
+                </div>
+              )}
               {subtypeSet && choice ? <SubtypePicker set={subtypeSet} value={choice} onChange={setSubtype} /> : <VariantInput value={variant} onChange={setVariant} />}
             </>
           ) : (

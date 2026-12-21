@@ -86,7 +86,14 @@ const BASE = (import.meta.env?.BASE_URL ?? "/").replace(/\/?$/, "/");
 let loading: Promise<Catalogue> | null = null;
 export function loadCatalogue(): Promise<Catalogue> {
   loading ??= fetch(`${BASE}data/catalogue.json`)
-    .then((r) => r.json())
-    .then((d: { c: CatRow[] }) => new Catalogue(d.c));
+    .then((r) => {
+      if (!r.ok) throw new Error("Catalogue unavailable");
+      return r.json();
+    })
+    .then((d: { c: CatRow[] }) => new Catalogue(d.c))
+    .catch((error) => {
+      loading = null;
+      throw error;
+    });
   return loading;
 }
