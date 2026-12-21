@@ -8,7 +8,14 @@ import { countryName } from "@/lib/format";
 
 export type Doctor = "yes" | "no" | "unsure";
 
-export function ConditionSearch({ catalogue, value, onPick, initialText }: { catalogue: Catalogue | null; value: Condition | null; onPick: (c: Condition | null) => void; initialText?: string }) {
+export function ConditionSearch({ catalogue, value, onPick, initialText, onSearchStart, loading }: {
+  catalogue: Catalogue | null;
+  value: Condition | null;
+  onPick: (c: Condition | null) => void;
+  initialText?: string;
+  onSearchStart: () => void;
+  loading: boolean;
+}) {
   const [q, setQ] = useState(initialText ?? value?.label ?? "");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -33,16 +40,18 @@ export function ConditionSearch({ catalogue, value, onPick, initialText }: { cat
         aria-describedby={`${id}-hint`}
         aria-activedescendant={open && results[active] ? `${id}-opt-${active}` : undefined}
         autoComplete="off"
-        className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base"
+        className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base placeholder:text-muted-foreground"
         value={q}
-        placeholder={catalogue ? t("Start typing a name") : t("Loading conditions…")}
+        placeholder={t("Start typing a name")}
+        aria-busy={loading}
         onChange={(e) => {
+          if (!catalogue) onSearchStart();
           setQ(e.target.value);
           setOpen(true);
           setActive(0);
           if (value && e.target.value !== value.label) onPick(null);
         }}
-        onFocus={() => setOpen(true)}
+        onFocus={() => { onSearchStart(); setOpen(true); }}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         onKeyDown={(e) => {
           if (!results.length) return;
@@ -52,15 +61,16 @@ export function ConditionSearch({ catalogue, value, onPick, initialText }: { cat
           else if (e.key === "Escape") setOpen(false);
         }}
       />
+      {loading && <p role="status" className="mt-1 text-sm">{t("Loading conditions…")}</p>}
       {open && results.length > 0 && (
-        <ul id={`${id}-list`} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-md border border-border bg-surface shadow-lg">
+        <ul id={`${id}-list`} role="listbox" className="absolute z-20 mt-1 max-h-[min(18rem,40dvh)] w-full overflow-auto overscroll-contain rounded-md border border-border bg-surface shadow-lg">
           {results.map((r, i) => (
             <li
               id={`${id}-opt-${i}`}
               key={r.c.label}
               role="option"
               aria-selected={i === active}
-              className={`cursor-pointer px-3 py-2 ${i === active ? "bg-accent" : ""}`}
+              className={`min-h-11 cursor-pointer px-3 py-2.5 ${i === active ? "bg-accent" : ""}`}
               onMouseDown={(e) => { e.preventDefault(); pick(r.c); }}
               onMouseEnter={() => setActive(i)}
             >
@@ -194,14 +204,19 @@ export function SymptomPicker({ value, onChange }: { value: string[]; onChange: 
 export function CountryPicker({ country, nation, onCountry, onNation }: { country: string | null; nation: string | null; onCountry: (c: string | null) => void; onNation: (n: string | null) => void }) {
   const lang = useLang();
   const id = useId();
-  const options = useMemo(() => [...COUNTRY_CODES].map((c) => ({ c, n: countryName(c) })).sort((a, b) => a.n.localeCompare(b.n, lang)), [lang]);
+  const options = useMemo(() => {
+    const compare = new Intl.Collator(lang).compare;
+    return COUNTRY_CODES.map((c) => ({ c, n: countryName(c) }))
+      .sort((a, b) => compare(a.n, b.n))
+      .map((o) => <option key={o.c} value={o.c}>{o.n}</option>);
+  }, [lang]);
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <div>
         <label htmlFor={id} className="block font-medium">{t("Where do you live?")}</label>
         <select id={id} className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base" value={country ?? ""} onChange={(e) => onCountry(e.target.value || null)}>
           <option value="">{t("Choose a country")}</option>
-          {options.map((o) => <option key={o.c} value={o.c}>{o.n}</option>)}
+          {options}
         </select>
       </div>
       {country === "GB" && (
