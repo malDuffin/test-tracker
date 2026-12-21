@@ -11,7 +11,7 @@ private test when they cannot get one through their doctor. Part of the Rare Dis
   first, then sequencing).
 - "No diagnosis yet" route that starts from symptoms or body areas.
 - Consumer DNA kits in a separate, collapsed "Not a diagnosis" section.
-- English plus 23 machine-translated languages (the same list as Rare Disease Body).
+- Thirty-two language options, including English and partial Ulster Scots. Machine translations have not been medically reviewed.
 
 Not medical advice. No accounts, no tracking, nothing typed is stored. No affiliate links.
 
@@ -24,6 +24,14 @@ bun run test       # vitest
 bun run build      # static site in dist/
 bun run preview    # serve dist/
 ```
+
+## Check mobile search after a network failure
+
+Run `bun run build`, then `python3 scripts/check-phone-retry.py` with Python Playwright
+and Chromium installed. Set `PW_CHROME_PATH` for a custom Chromium executable.
+Add `--output screenshots` to save the error and recovery screens. The check starts
+a temporary local server. It verifies the retry prompt in every language and tests
+one-tap recovery for a typed query and a deep link in Swahili, Hindi and Arabic.
 
 ## Open it from another app
 

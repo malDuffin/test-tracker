@@ -1,3 +1,11 @@
+## 21 December 2026, 12:32 UTC | Codex with Playwright | Recovery after a catalogue download fails
+
+Mal asked to resolve the outstanding Android review issues and document the before and after screens. In Test Tracker the first catalogue failure showed an English action to people using translated screens. Even after a successful retry, the suggestions stayed closed until a second tap. The comparison used local production builds with a simulated 503 on the first request.
+
+**GitHub**  [PR 11](https://github.com/malDuffin/test-tracker/pull/11) from fix/catalogue-retry-languages merged at f13cdf72acc1dfec7e8074b7c7a41026918c9009. This documentation update follows the code merge.
+
+**Deployment**  No production deployment or live SHA. The unpublished Lovable project named Test Tracker describes a blank page. Its revision c0575ab2 does not appear in this Git history. There are no GitHub deployments or configured Pages site. No publishing, migrations, data edits or changes to held work. A portable static build and screenshots accompany the Android review.
+
 ## 21 December 2026, 11:34 UTC | Codex | Phone layout and faster first load
 
 - Mal asked for mobile loading and rendering improvements and automated Android checks. GitHub [PR #9](https://github.com/malDuffin/test-tracker/pull/9) merged to main at `b7f280ce9412fac160eaf0b3f3750f4b3ab3bb6f`.
@@ -42,17 +50,11 @@ tests, deploy state, unfinished work; GitHub state and deployed state written se
 Rules for every AI: `AGENTS.md`.
 
 <!-- STATE-SNAPSHOT:BEGIN -->
-## Current state snapshot (2 Dec 2026, written by Grok Bot)
+## Current state snapshot (21 December 2026, 12:32 UTC, Codex)
 
-Read this first. Where an older section below disagrees with this snapshot, this snapshot wins. GitHub state and deployed state are different things: a merged PR is not live until someone publishes it and the live `data-commit-sha` has been checked.
-
-- **Appearance (8 Dec 2026):** Light, Dark and Auto added (code only, see `docs/AI_CHANGELOG.md`). Test baseline is now 127 vitest tests.
-- **Deployed:** nowhere. No Lovable hosting project exists yet (needs Mal to create one and connect GitHub, then publish with `deploy_project`).
-- **GitHub `main`:** `cfd6a22e` (v1 plus docs). Test baseline: 70 vitest tests passing at v1; re-run to confirm.
-- **Linked work:** RDP draft PR #298 (link from a condition to Test Tracker) waits for hosting and stays untouched.
-- **Pending approvals:** none.
-
-When you finish, replace this snapshot with your own (date, who you are, main SHA, live SHA, unfinished work, baseline, pending approvals).
+- GitHub main includes PR 11 at f13cdf72acc1dfec7e8074b7c7a41026918c9009 plus the documentation update. No live deployment or live SHA for this app.
+- The catalogue retry action, query recovery and phone result layout passed the mobile check in scripts/check-phone-retry.py. All 51 targeted unit tests, typecheck and production build passed. Only relevant checks ran. The full suite baseline was not remeasured.
+- There is no pending code work for retry. Native-speaker review and physical handset checks remain open. Ulster Scots is partial. The next hosting decision is where to connect the GitHub source before a first publication. RDP draft PR 298 stays on hold. No new approvals for these code changes.
 
 <!-- STATE-SNAPSHOT:END -->
 
@@ -155,7 +157,7 @@ Test Tracker works on its own and is opened by RDP. The contract (same names as 
   frame, the event comes from `window.parent`, and the origin is exactly one of `RDP_ORIGINS`
   (rarediseaseplanet.com, www.rarediseaseplanet.com). Everything else is ignored.
 - Languages: the RDP list (32 codes incl. it, cy, gd, ur, bn, sw, id). Unknown codes fall back to
-  English. Ulster Scots has no file yet, so it shows English.
+  English. Ulster Scots covers search, retry and the 404 page. Other text falls back to English.
 - Nothing is stored on the device (no localStorage, cookies or analytics); the guide shows on every visit.
 - Appearance (Light, Dark, Auto): `src/lib/planet-background.ts` and `src/components/AppearanceToggle.tsx`
   (header, or a small row above the form when embedded). First visit is Light; Auto follows the device live.
@@ -200,10 +202,7 @@ source does not say, it shows "Not clear". A green chip held by fewer than half 
 ## Deployment
 
 - GitHub: https://github.com/malDuffin/test-tracker (`main`) is the source of truth.
-- Hosting: Lovable, hosting-only project (not created yet at v1). Plan, same as Echoes - Menu:
-  create the project with the smallest prompt, connect GitHub in Lovable (this creates a Lovable
-  mirror repo), push our `main` over the mirror, wait for `latest_commit_sha`, then `deploy_project`.
-  Badge off, remix off. Never use Lovable chat.
+- The unpublished Lovable shell named Test Tracker has a different commit history. Verify the intended host and connect the actual source before a first publication. Confirm the correct revision, badge off and remix off. Do not publish the blank page.
 - New Lovable projects start on Lovable's TanStack Start template. If Lovable's build does not accept
   this plain Vite app, follow the Newborn Screening Guide approach: keep Lovable's template files
   (vite config, router, server, package.json) and render `<App />` from the index route.

@@ -1,3 +1,17 @@
+## 21 December 2026, 12:32 UTC | Codex with Playwright | Recovery after a catalogue download fails
+
+Mal asked to resolve the outstanding Android review issues and document the before and after screens. In Test Tracker the first catalogue failure showed an English action to people using translated screens. Even after a successful retry, the suggestions stayed closed until a second tap. The comparison used local production builds with a simulated 503 on the first request.
+
+**GitHub**  [PR 11](https://github.com/malDuffin/test-tracker/pull/11) from fix/catalogue-retry-languages merged at f13cdf72acc1dfec7e8074b7c7a41026918c9009. This documentation update follows the code merge.
+
+**Deployment**  No production deployment or live SHA. The unpublished Lovable project named Test Tracker describes a blank page. Its revision c0575ab2 does not appear in this Git history. There are no GitHub deployments or configured Pages site. No publishing, migrations, data edits or changes to held work. A portable static build and screenshots accompany the Android review.
+
+src/App.tsx and src/components/Form.tsx separate the error and action, restore focus for an existing query and make space for results above the next field on phones. public/i18n/*.json provides translated search, loading and retry text for every language choice, including the new partial Ulster Scots file. scripts/extract-ui-strings.mjs keeps the three existing appearance labels on regeneration. scripts/translate_ui.py records how the copy was produced. README.md describes the mobile check. Translations remain machine-generated and have not been medically reviewed.
+
+- Before changes, `bun run test --minWorkers=1 --maxWorkers=1 tests/{suite,catalogue-load,notFoundCopy}.test.ts` passed 16 tests. `bun run typecheck` and `bun run build` passed. In the comparison harness, `python "$T/retry.py" --build "$T/base" --stage before --output "$T"` showed no visible suggestions after retry in Swahili, Hindi and Arabic. T was the temporary review folder.
+- `node scripts/extract-ui-strings.mjs` generated 403 keys. `bun run test --minWorkers=1 --maxWorkers=1 tests/{suite,catalogue-load,catalogue-languages,notFoundCopy,appearance-toggle}.test.ts` passed 51 focused tests, including the new file tests/catalogue-languages.test.ts. `bun run typecheck` and `bun run build` passed. The lazy 404 scene still gives a size warning. Only relevant tests ran.
+- `python scripts/check-phone-retry.py --output "$T"` captured the new screens. `python -u scripts/check-phone-retry.py` verified all 32 language choices with extra-large text and high contrast at 320 px. It also passed typed searches and Kenya DMD links after a forced 503 in Swahili and Hindi at 360 × 800 and Arabic at 320 × 640. `python -u check-phone-retry.py` passed again in the extracted review ZIP. These checks used Chromium touch emulation.
+
 ## 21 December 2026, 11:34 UTC | Codex | Phone layout and faster first load
 
 - Mal asked for mobile loading and rendering improvements and automated Android checks. GitHub [PR #9](https://github.com/malDuffin/test-tracker/pull/9) merged to main at `b7f280ce9412fac160eaf0b3f3750f4b3ab3bb6f`.
