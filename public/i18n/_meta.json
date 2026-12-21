@@ -1,125 +1,129 @@
 {
- "note": "All non-English files are machine translated (NLLB-200 distilled 1.3B, offline) and not medically reviewed. Missing keys fall back to English. Ulster Scots (sco-ulster) has no file yet and shows English.",
- "updated": "2026-11-29",
+ "note": "Machine translations include NLLB-200 and AI-assisted UI copy. They have not been medically reviewed. Missing keys fall back to English. Ulster Scots has partial coverage.",
+ "updated": "2026-12-21",
  "languages": {
   "ar": {
-   "translated": 386,
+   "translated": 393,
    "fallbackToEnglish": 10
   },
   "bn": {
-   "translated": 386,
+   "translated": 393,
    "fallbackToEnglish": 10
   },
   "cy": {
-   "translated": 388,
+   "translated": 395,
    "fallbackToEnglish": 8
   },
   "de": {
-   "translated": 388,
+   "translated": 395,
    "fallbackToEnglish": 8
   },
   "el": {
-   "translated": 387,
+   "translated": 394,
    "fallbackToEnglish": 9
   },
   "es": {
-   "translated": 386,
+   "translated": 393,
    "fallbackToEnglish": 10
   },
   "fa": {
-   "translated": 381,
+   "translated": 388,
    "fallbackToEnglish": 15
   },
   "fi": {
-   "translated": 385,
+   "translated": 392,
    "fallbackToEnglish": 11
   },
   "fr": {
-   "translated": 387,
+   "translated": 394,
    "fallbackToEnglish": 9
   },
   "ga": {
-   "translated": 389,
+   "translated": 396,
    "fallbackToEnglish": 7
   },
   "gd": {
-   "translated": 388,
+   "translated": 395,
    "fallbackToEnglish": 8
   },
   "he": {
-   "translated": 382,
+   "translated": 389,
    "fallbackToEnglish": 14
   },
   "hi": {
-   "translated": 386,
+   "translated": 393,
    "fallbackToEnglish": 10
   },
   "hr": {
-   "translated": 384,
+   "translated": 391,
    "fallbackToEnglish": 12
   },
   "id": {
-   "translated": 389,
+   "translated": 396,
    "fallbackToEnglish": 7
   },
   "it": {
-   "translated": 387,
+   "translated": 394,
    "fallbackToEnglish": 9
   },
   "ja": {
-   "translated": 380,
+   "translated": 387,
    "fallbackToEnglish": 16
   },
   "ko": {
-   "translated": 384,
+   "translated": 391,
    "fallbackToEnglish": 12
   },
   "nl": {
-   "translated": 388,
+   "translated": 395,
    "fallbackToEnglish": 8
   },
   "pt-BR": {
-   "translated": 388,
+   "translated": 395,
    "fallbackToEnglish": 8
   },
   "ru": {
-   "translated": 388,
+   "translated": 395,
    "fallbackToEnglish": 8
   },
+  "sco-ulster": {
+   "translated": 14,
+   "fallbackToEnglish": 389
+  },
   "sk": {
-   "translated": 388,
+   "translated": 395,
    "fallbackToEnglish": 8
   },
   "sr": {
-   "translated": 388,
+   "translated": 395,
    "fallbackToEnglish": 8
   },
   "sv": {
-   "translated": 387,
+   "translated": 394,
    "fallbackToEnglish": 9
   },
   "sw": {
-   "translated": 387,
+   "translated": 394,
    "fallbackToEnglish": 9
   },
   "tr": {
-   "translated": 386,
+   "translated": 393,
    "fallbackToEnglish": 10
   },
   "ur": {
-   "translated": 387,
+   "translated": 394,
    "fallbackToEnglish": 9
   },
   "vi": {
-   "translated": 388,
+   "translated": 395,
    "fallbackToEnglish": 8
   },
   "zh-Hans": {
-   "translated": 367,
+   "translated": 374,
    "fallbackToEnglish": 29
   },
   "zh-Hant": {
-   "translated": 338,
+   "translated": 345,
    "fallbackToEnglish": 58
   }
  },
