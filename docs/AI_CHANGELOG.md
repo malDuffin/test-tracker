@@ -1,3 +1,12 @@
+## 21 December 2026, 11:34 UTC | Codex | Phone layout and faster first load
+
+- Mal asked for mobile loading and rendering improvements and automated Android checks. GitHub [PR #9](https://github.com/malDuffin/test-tracker/pull/9) merged to main at `b7f280ce9412fac160eaf0b3f3750f4b3ab3bb6f`.
+- `src/App.tsx`, `src/components/{AppearanceToggle,Guide,Form}.tsx` and `src/lib/{catalogue,format}.ts` now keep the search field within the first phone screen, leave the medical disclaimer visible and let people reopen the guide. Search loads the index on first focus. Links with a gene or condition request it immediately. Queries stay on the device. Locale formatters and country choices are reused. `tests/catalogue-load.test.ts` checks shared requests and retry after failure.
+- On a local 360 by 800 touch viewport, initial decoded page and resource bytes fell from 1,032,711 to 324,277. This defers the index until search. The input starts at 558 CSS pixels, previously 1,224. These are local emulation measurements, with no claim about carrier-specific speed or real phone hardware.
+- `bun run test --minWorkers=1 --maxWorkers=2 tests/{appearance-toggle,testMap,data,params,suite,catalogue-load}.test.ts` passed all 39 focused tests. Baseline passed 38 without the new test. Vitest needed both worker bounds on this host. `bun run typecheck` and `bun run build` passed. The separate lazy 404 scene still produces Vite's chunk size warning.
+- Playwright on local production assets ran at 320, 360 and 412 CSS pixels. Search, selection, the DMD test map, Hindi, reopening guidance, retrying a failed request, changing query, selecting India and opening a Kenya deep link passed. Search to map also passed at 1.6 Mbps, 150 ms latency and 3x CPU slowdown. Only relevant tests ran.
+- Deployment remains pending. The repository records no hosting project or live SHA. No migration, clinical changes or Lovable chat use. Hosting remains a decision for Mal. The new retry message uses the existing English fallback where a translation is absent. Physical device validation remains open.
+
 
 ## 8 Dec 2026, 20:03 London | Grok Bot | Animated 404 page (Test Tracker)
 
